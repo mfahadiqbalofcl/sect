@@ -1,3 +1,5 @@
+<img src="icon.png" alt="Sect" width="84" align="right">
+
 # Sect
 
 Write a Shopify section once. Get the Liquid and its `{% schema %}` back, always matching.

@@ -5,10 +5,14 @@
   "version": "0.1.0",
   "publisher": "mfahadiqbal",
   "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": { "color": "#1C3AA8", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/mfahadiqbalofcl/sect.git" },
+  "bugs": { "url": "https://github.com/mfahadiqbalofcl/sect/issues" },
+  "homepage": "https://github.com/mfahadiqbalofcl/sect#readme",
   "engines": { "vscode": "^1.75.0" },
   "categories": ["Programming Languages", "Snippets"],
   "keywords": ["shopify", "liquid", "theme", "section", "sect"],
-  "activationEvents": ["onLanguage:sect"],
   "main": "./extension.js",
   "contributes": {
     "languages": [
