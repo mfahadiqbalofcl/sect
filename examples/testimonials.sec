@@ -1,0 +1,30 @@
+# A testimonials section. Each quote is a "block" the client adds/removes/reorders
+# in the theme editor. I write it once, in plain terms.
+
+section "Testimonials"
+class: testimonials
+max_blocks: 8
+
+setting heading : text default="What our customers say" "Heading"
+
+block quote "Testimonial"
+setting text   : richtext                    "Quote"
+setting author : text     default="Jane D."  "Author name"
+setting stars  : range    min=1 max=5 step=1 default=5 "Star rating"
+setting avatar : image_picker "Customer photo"
+
+markup ```
+<section class="testimonials">
+  <h2>{{ @heading }}</h2>
+  <div class="testimonials__track">
+    {% for block in blocks %}
+      <figure class="testimonial" {{ block.shopify_attributes }}>
+        {% if @@avatar %}{{ @@avatar | image_url: width: 96 | image_tag: loading: 'lazy', alt: @@author }}{% endif %}
+        <div class="testimonial__stars">{{ @@stars }}/5</div>
+        <blockquote>{{ @@text }}</blockquote>
+        <figcaption>— {{ @@author }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+```

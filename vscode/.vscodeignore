@@ -1,0 +1,4 @@
+sect.js.map
+*.vsix
+node_modules/
+.DS_Store

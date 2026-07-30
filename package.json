@@ -1,0 +1,15 @@
+{
+  "name": "sect",
+  "version": "0.1.0",
+  "description": "Write a Shopify section once — get the Liquid and the {% schema %} in sync. A tiny zero-dependency DSL that transpiles to ready-to-drop section files.",
+  "bin": { "sect": "sect.js" },
+  "main": "sect.js",
+  "scripts": {
+    "test": "node test/run.js",
+    "example": "node sect.js build examples/hero.sec --stdout"
+  },
+  "keywords": ["shopify", "liquid", "theme", "section", "dsl", "transpiler", "schema"],
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["sect.js", "README.md"]
+}

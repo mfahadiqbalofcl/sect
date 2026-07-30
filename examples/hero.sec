@@ -1,0 +1,45 @@
+# A hero banner with call-to-action blocks.
+# Compile:  node ../sect.js build hero.sec
+
+section "Hero Banner"
+tag: section
+class: hero-banner
+max_blocks: 3
+preset: cta
+
+setting heading   : text        default="Welcome to the shop"  "Heading"
+setting subheading : richtext                                   "Subheading"
+setting bg        : image_picker                                "Background image"
+setting overlay   : range        min=0 max=100 step=5 unit="%" default=40  "Overlay opacity"
+setting align     : select       options=[left,center,right] default=center  "Text alignment"
+setting height    : range        min=200 max=900 step=20 unit="px" default=520  "Section height"
+
+block cta "Call to action"
+setting label : text default="Shop now" "Button label"
+setting link  : url                      "Button link"
+setting style : select options=[primary,secondary] default=primary "Button style"
+
+markup ```
+<div class="hero-banner hero-banner--{{ section.settings.align }}"
+     style="min-height: {{ section.settings.height }}px">
+  {% if @bg %}
+    {{ @bg | image_url: width: 2200 | image_tag: class: 'hero-banner__bg', loading: 'lazy', alt: @heading }}
+  {% endif %}
+  <div class="hero-banner__overlay" style="opacity: {{ @overlay | divided_by: 100.0 }}"></div>
+
+  <div class="hero-banner__inner">
+    <h1 class="hero-banner__title">{{ @heading }}</h1>
+    <div class="hero-banner__text">{{ @subheading }}</div>
+
+    {% if section.blocks.size > 0 %}
+      <div class="hero-banner__actions">
+        {% for block in blocks %}
+          <a class="btn btn--{{ @@style }}" href="{{ @@link }}" {{ block.shopify_attributes }}>
+            {{ @@label }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+```

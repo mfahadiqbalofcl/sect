@@ -1,0 +1,37 @@
+# Featured collection grid — a second, different shape to prove the language.
+
+section "Featured Collection"
+class: featured-collection
+
+setting collection : collection                                   "Collection"
+setting title      : text     default="Featured"                  "Heading"
+setting count      : range     min=2 max=12 step=1 default=4       "Products to show"
+setting columns    : range     min=2 max=6 step=1 default=4        "Columns on desktop"
+setting show_price : checkbox   default=true                       "Show price"
+setting layout_note : header "Layout"
+setting cta_text   : text     default="View all"                  "View-all label"
+
+markup ```
+<section class="featured-collection">
+  <div class="featured-collection__head">
+    <h2>{{ @title }}</h2>
+    {% if @collection != blank %}
+      <a href="{{ @collection.url }}">{{ @cta_text }}</a>
+    {% endif %}
+  </div>
+
+  <ul class="product-grid" style="--cols: {{ @columns }}">
+    {% for product in @collection.products limit: @count %}
+      <li class="product-card">
+        <a href="{{ product.url }}">
+          {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+          <span class="product-card__title">{{ product.title }}</span>
+          {% if @show_price %}<span class="product-card__price">{{ product.price | money }}</span>{% endif %}
+        </a>
+      </li>
+    {% else %}
+      <li class="product-grid__empty">Pick a collection in the theme editor.</li>
+    {% endfor %}
+  </ul>
+</section>
+```

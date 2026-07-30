@@ -1,0 +1,89 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Sect",
+  "scopeName": "source.sect",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#markup" },
+    { "include": "#section" },
+    { "include": "#block" },
+    { "include": "#setting" },
+    { "include": "#directive" },
+    { "include": "#markupKeyword" }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(#|//).*$",
+      "name": "comment.line.number-sign.sect"
+    },
+    "section": {
+      "match": "^\\s*(section)\\s+(\"[^\"]*\")",
+      "captures": {
+        "1": { "name": "keyword.control.section.sect" },
+        "2": { "name": "string.quoted.double.sect" }
+      }
+    },
+    "block": {
+      "match": "^\\s*(block)\\s+([A-Za-z_][\\w-]*)\\s*(\"[^\"]*\")?",
+      "captures": {
+        "1": { "name": "keyword.control.block.sect" },
+        "2": { "name": "entity.name.type.block.sect" },
+        "3": { "name": "string.quoted.double.sect" }
+      }
+    },
+    "setting": {
+      "begin": "^\\s*(setting)\\s+([A-Za-z_]\\w*)\\s*(:)\\s*([a-z_]+)",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.setting.sect" },
+        "2": { "name": "variable.other.field.sect" },
+        "3": { "name": "punctuation.separator.sect" },
+        "4": { "name": "support.type.setting.sect" }
+      },
+      "end": "$",
+      "patterns": [
+        { "match": "\\b(default|min|max|step|unit|info|placeholder|options|label)\\b", "name": "entity.other.attribute-name.sect" },
+        { "include": "#string" },
+        { "match": "\\b(true|false)\\b", "name": "constant.language.boolean.sect" },
+        { "match": "-?\\b\\d+(\\.\\d+)?\\b", "name": "constant.numeric.sect" }
+      ]
+    },
+    "directive": {
+      "match": "^\\s*(tag|class|max_blocks|limit|preset|id)\\s*(:)",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.directive.sect" },
+        "2": { "name": "punctuation.separator.sect" }
+      }
+    },
+    "markupKeyword": {
+      "match": "^\\s*(markup)\\s*$",
+      "captures": { "1": { "name": "keyword.control.markup.sect" } }
+    },
+    "markup": {
+      "begin": "^\\s*(markup\\s+)?(```)\\s*$",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.markup.sect" },
+        "2": { "name": "punctuation.definition.fence.sect" }
+      },
+      "end": "^\\s*(```)\\s*$",
+      "endCaptures": { "1": { "name": "punctuation.definition.fence.sect" } },
+      "name": "meta.embedded.block.html",
+      "patterns": [
+        { "include": "#ref" },
+        { "include": "#liquid" },
+        { "include": "text.html.basic" }
+      ]
+    },
+    "ref": {
+      "match": "@@?[A-Za-z_]\\w*",
+      "name": "variable.parameter.ref.sect"
+    },
+    "liquid": {
+      "match": "\\{\\{|\\}\\}|\\{%-?|-?%\\}",
+      "name": "punctuation.definition.liquid.sect"
+    },
+    "string": {
+      "match": "\"[^\"]*\"",
+      "name": "string.quoted.double.sect"
+    }
+  }
+}
