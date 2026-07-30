@@ -26,3 +26,7 @@ code --install-extension sect-vscode-0.1.0.vsix
 ```
 
 MIT licensed.
+
+## Keeping the compiler in sync
+
+The extension bundles a copy of the root `sect.js`. After changing the compiler, run `npm run sync:ext` from the project root before repackaging so the two stay identical.

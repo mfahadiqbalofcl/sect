@@ -6,7 +6,8 @@
   "main": "sect.js",
   "scripts": {
     "test": "node test/run.js",
-    "example": "node sect.js build examples/hero.sec --stdout"
+    "example": "node sect.js build examples/hero.sec --stdout",
+    "sync:ext": "cp sect.js vscode/sect.js"
   },
   "keywords": ["shopify", "liquid", "theme", "section", "dsl", "transpiler", "schema"],
   "license": "MIT",
