@@ -11,7 +11,9 @@ exports.run = async () => {
     }
     throw Error("Timed out " + f);
   };
-  let d = await v.workspace.openTextDocument(path.join(root, "test.sect"));
+  let d = await v.workspace.openTextDocument(
+    path.join(root, "delivery-bar.sect"),
+  );
   const e = await v.window.showTextDocument(d);
   const sect = v.extensions.getExtension("mfahadiqbal.sect");
   assert.ok(sect);
@@ -25,7 +27,11 @@ exports.run = async () => {
         a.document.getText().includes("section.settings.heading"),
     ),
   );
-  let output = path.join(root, "sections", "test.liquid");
+  const shown = v.window.visibleTextEditors.find(
+    (a) => a.document.uri.scheme === "sect-preview",
+  );
+  await wait(() => shown.document.languageId === "html");
+  let output = path.join(root, "sections", "delivery-bar.liquid");
   if (process.env.SECT_SCREENSHOT) {
     // Linux only: the picture used in the README and the Marketplace.
     await v.commands.executeCommand("notifications.clearAll");
@@ -60,6 +66,7 @@ exports.run = async () => {
   await wait(() =>
     fs.readFileSync(output, "utf8").includes("Fast Free delivery"),
   );
+  await wait(() => shown.document.getText().includes("Fast Free delivery"));
   fs.writeFileSync(
     path.join(root, "vscode-pass.txt"),
     "PASS: VS Code extension activated, preview, build, unsaved diagnostics, hold last good output, save recovery.",

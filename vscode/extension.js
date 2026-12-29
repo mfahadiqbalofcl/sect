@@ -123,7 +123,14 @@ function activate(context) {
     if (!is(d)) return;
     const i = d.offsetAt(editor.selection.active),
       r = get(d);
-    const virtual = await w.openTextDocument(track(d, mode));
+    let virtual = await w.openTextDocument(track(d, mode));
+    // VS Code has no Liquid language of its own. HTML colors are the closest.
+    if (
+      mode === "liquid" &&
+      virtual.languageId === "plaintext" &&
+      !(await v.languages.getLanguages()).includes("liquid")
+    )
+      virtual = await v.languages.setTextDocumentLanguage(virtual, "html");
     const e = await win.showTextDocument(virtual, {
       viewColumn: v.ViewColumn.Beside,
       preserveFocus: true,
@@ -197,7 +204,8 @@ function activate(context) {
     w.onDidCloseTextDocument((d) => {
       problems.delete(d.uri);
       cache.delete(key(d));
-      views.delete(key(d));
+      // Changing a preview's language closes and reopens the same document.
+      if (!w.textDocuments.some((x) => key(x) === key(d))) views.delete(key(d));
       for (let [k, a] of views) if (a.doc === d) views.delete(k);
     }),
   );
@@ -290,11 +298,15 @@ function activate(context) {
       provideHover(d, pos) {
         let x = matches(d, pos)[0];
         if (x)
-          return new v.Hover([
-            x.id + ": " + x.type,
-            x.label || "",
-            x.block ? "Block " + x.block : "Section field",
-          ]);
+          return new v.Hover(
+            [
+              x.id + ": " + x.type,
+              x.label,
+              x.block ? "Block " + x.block : "Section field",
+            ]
+              .filter(Boolean)
+              .map((s) => new v.MarkdownString().appendText(s)),
+          );
       },
     }),
     l.registerDefinitionProvider(select, {

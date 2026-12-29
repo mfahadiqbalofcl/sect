@@ -805,7 +805,15 @@ var require_core = __commonJS({
       function loop() {
         return stack.slice().reverse().find((x) => x.kind === "for" && x.blocks && !x.other);
       }
-      function expression(code, offset, tag, base, owner) {
+      let tooDeep = false;
+      function open(frame) {
+        if (stack.push(frame) <= 100) return;
+        report("S112", "Liquid tags are nested too deeply.", frame.at);
+        stack.length = 0;
+        tooDeep = true;
+      }
+      function expression(code, offset, tag, base, owner, depth = 0) {
+        if (tooDeep) return code;
         const at = (i2, n) => span(offset + i2, offset + i2 + n, owner?.file || uri);
         const clean = code.trim(), start = code.indexOf(clean), keyword = tag ? clean.split(/\s/)[0] : "";
         let iter = loop(), edits = [];
@@ -817,13 +825,17 @@ var require_core = __commonJS({
               "Sect already generates the schema.",
               at(start, keyword.length)
             );
+          if (keyword === "liquid" && depth > 4) {
+            report("S112", "Liquid tags are nested too deeply.", at(start, 6));
+            return code;
+          }
           if (keyword === "liquid") {
             let n = offset + start + 6, commented = false;
             let out2 = code.slice(0, start + 6);
             for (const l of code.slice(start + 6).split("\n")) {
               const word = l.trim().split(/\s/)[0];
               if (word === "comment") commented = true;
-              const result = commented ? l : expression(l, n, true, base + out2.length);
+              const result = commented ? l : expression(l, n, true, base + out2.length, owner, depth + 1);
               if (word === "endcomment") commented = false;
               n += l.length + 1;
               out2 += result + "\n";
@@ -844,7 +856,7 @@ var require_core = __commonJS({
             let isBlocks = !!m && ["blocks", "section.blocks"].includes(m[2]) && !stack.some((x) => x.alias === m[2]);
             if (isBlocks && m[2] === "blocks")
               edits.push([start + m[0].lastIndexOf("blocks"), 6, "section.blocks"]);
-            stack.push({
+            open({
               kind: "for",
               alias: m?.[1],
               blocks: isBlocks,
@@ -861,7 +873,7 @@ var require_core = __commonJS({
             "tablerow"
           ].includes(keyword)) {
             let narrow = iter && clean.match(/^if\s+(\w+)\.type\s*==\s*['"]([^'"]+)['"]/);
-            stack.push({
+            open({
               kind: keyword,
               at: at(start, clean.length),
               iter,
@@ -953,7 +965,7 @@ var require_core = __commonJS({
           }
         }
         for (const m of masked.matchAll(
-          /@@?[A-Za-z_]\w*(?:-\w+)*|\b\w+\.settings(?:\.[A-Za-z_][\w-]*|\[[^\]]+\])/g
+          /@@?[A-Za-z_]\w*(?:-\w+)*|\b\w+\.settings(?:\.[A-Za-z_][\w-]*|\[[^\]]{1,300}\])/g
         )) {
           let token = code.slice(m.index, m.index + m[0].length);
           if (token[0] !== "@") {
@@ -1064,10 +1076,10 @@ var require_core = __commonJS({
       }
       if (markup) {
         let { body, start } = markup, pos = 0;
-        const open = /\{[{%]/g;
+        const open2 = /\{[{%]/g;
         while (pos < body.length) {
-          open.lastIndex = pos;
-          let m = open.exec(body), i = m?.index ?? body.length;
+          open2.lastIndex = pos;
+          let m = open2.exec(body), i = m?.index ?? body.length;
           let text = body.slice(pos, i);
           for (const b of text.matchAll(/(?:^|>)\s*(@\w+)(?=\s*<|\s*$)/g)) {
             if (settings.some((s) => s.id === b[1].slice(1))) {
@@ -1307,8 +1319,8 @@ var require_project = __commonJS({
         }
       }
     }
-    function atomic(f, bytes) {
-      safe(f);
+    function atomic(f, bytes, root) {
+      safe(f, root);
       fs.mkdirSync(path2.dirname(f), { recursive: true });
       const tmp = path2.join(
         path2.dirname(f),
@@ -1534,15 +1546,15 @@ var require_project = __commonJS({
             outEnd: o.outEnd + j.delta,
             source: { ...o.source, uri: rel(p2.root, o.source.uri) }
           }));
-          atomic(map, JSON.stringify({ file: key, hash: next, origins }));
-          if (j.changed) atomic(j.dest, j.content);
+          atomic(map, JSON.stringify({ file: key, hash: next, origins }), p2.root);
+          if (j.changed) atomic(j.dest, j.content, p2.root);
           data[key] = {
             source: rel(p2.root, j.file),
             hash: next,
             sourceHash: hash(j.src + JSON.stringify(j.deps)),
             map: rel(p2.root, map)
           };
-          atomic(file, JSON.stringify(data, null, 2) + "\n");
+          atomic(file, JSON.stringify(data, null, 2) + "\n", p2.root);
         }
       } finally {
         fs.unlinkSync(lock);
@@ -1642,6 +1654,8 @@ var require_util = __commonJS({
       );
     }
     function schemaOf(text) {
+      if ([...text.matchAll(/{%-?\s{0,99}schema\s{0,99}-?%}/g)].length !== 1)
+        throw Error("Expected one schema");
       let m = [
         ...text.matchAll(/{%-?\s*schema\s*-?%}([\s\S]*?){%-?\s*endschema\s*-?%}/g)
       ];
@@ -1858,7 +1872,9 @@ function activate(context) {
     const editor = win.activeTextEditor, d = editor?.document;
     if (!is(d)) return;
     const i = d.offsetAt(editor.selection.active), r = get(d);
-    const virtual = await w.openTextDocument(track(d, mode));
+    let virtual = await w.openTextDocument(track(d, mode));
+    if (mode === "liquid" && virtual.languageId === "plaintext" && !(await v.languages.getLanguages()).includes("liquid"))
+      virtual = await v.languages.setTextDocumentLanguage(virtual, "html");
     const e = await win.showTextDocument(virtual, {
       viewColumn: v.ViewColumn.Beside,
       preserveFocus: true,
@@ -1926,7 +1942,7 @@ function activate(context) {
     w.onDidCloseTextDocument((d) => {
       problems.delete(d.uri);
       cache.delete(key(d));
-      views.delete(key(d));
+      if (!w.textDocuments.some((x) => key(x) === key(d))) views.delete(key(d));
       for (let [k, a] of views) if (a.doc === d) views.delete(k);
     })
   );
@@ -2008,11 +2024,13 @@ function activate(context) {
       provideHover(d, pos) {
         let x = matches(d, pos)[0];
         if (x)
-          return new v.Hover([
-            x.id + ": " + x.type,
-            x.label || "",
-            x.block ? "Block " + x.block : "Section field"
-          ]);
+          return new v.Hover(
+            [
+              x.id + ": " + x.type,
+              x.label,
+              x.block ? "Block " + x.block : "Section field"
+            ].filter(Boolean).map((s) => new v.MarkdownString().appendText(s))
+          );
       }
     }),
     l.registerDefinitionProvider(select, {

@@ -236,6 +236,8 @@ function main(args) {
         // npm installs shopify as a .cmd file on Windows, which needs a shell.
         const shell = process.platform === "win32",
           theme = project.theme || cwd;
+        if (shell && theme.includes("%"))
+          return err("Preview unavailable: the theme path contains %.");
         child = spawn(
           "shopify",
           [
@@ -245,7 +247,12 @@ function main(args) {
             shell ? `"${theme}"` : theme,
             ...(opt.store ? ["--store", opt.store] : []),
           ],
-          { stdio: "inherit", shell },
+          {
+            stdio: "inherit",
+            shell,
+            // Never run a "shopify" file that sits in the project itself.
+            env: { ...process.env, NoDefaultCurrentDirectoryInExePath: "1" },
+          },
         );
         child.on("error", (e) => err("Preview unavailable: " + e.message));
         child.on("exit", (code) => err("Preview stopped " + code));

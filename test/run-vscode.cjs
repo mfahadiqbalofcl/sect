@@ -10,7 +10,7 @@ const folder = path.join(work, "theme");
 fs.mkdirSync(folder);
 fs.copyFileSync(
   path.join(root, "examples/banner.sect"),
-  path.join(folder, "test.sect"),
+  path.join(folder, "delivery-bar.sect"),
 );
 fs.mkdirSync(path.join(work, "u/User"), { recursive: true });
 fs.writeFileSync(
@@ -36,7 +36,7 @@ runTests({
   extensionTestsPath: path.join(__dirname, "extension-host.cjs"),
   launchArgs: [
     folder,
-    "--disable-extensions",
+    "--extensions-dir=" + path.join(work, "x"),
     "--disable-workspace-trust",
     "--user-data-dir=" + path.join(work, "u"),
   ],

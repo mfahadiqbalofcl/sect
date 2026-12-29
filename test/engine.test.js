@@ -397,3 +397,55 @@ test("every Sect example in the docs compiles", () => {
     }
   assert.ok(count >= 3);
 });
+test("hostile input fails quickly", () => {
+  const wrap = (body) => 'section "X"\nmarkup ```\n' + body + "\n```\n";
+  const size = 240000;
+  const fill = (s) => s.repeat(size / s.length);
+  const start = performance.now();
+  for (const body of ["{% " + fill("liquid ") + "%}", fill("{% if a %}")])
+    assert.ok(!c.analyze(wrap(body)).ok);
+  c.analyze(wrap("{{ " + fill("a.settings[") + " }}"));
+  assert.throws(() => u.importLiquid(fill("{% schema %}")));
+  assert.throws(() => u.importLiquid("{%" + fill(" ") + "x"));
+  assert.ok(performance.now() - start < 8000);
+  const nested = "{% if a %}".repeat(90) + "{% endif %}".repeat(90);
+  assert.deepEqual(c.analyze(wrap(nested)).diagnostics, []);
+});
+test("files planted in .sect cannot redirect writes", async () => {
+  const base = fs.realpathSync(
+      fs.mkdtempSync(path.join(os.tmpdir(), "sect-planted-")),
+    ),
+    root = path.join(base, "project"),
+    outside = path.join(base, "outside");
+  fs.mkdirSync(path.join(root, ".sect"), { recursive: true });
+  fs.mkdirSync(outside);
+  fs.writeFileSync(
+    path.join(root, "a.sect"),
+    'section "A"\nmarkup ```\nA\n```\n',
+  );
+  const link = (at) => fs.symlinkSync(outside, path.join(root, at), "junction");
+  link(".sect/maps");
+  const project = p.config(root);
+  assert.throws(
+    () => p.commit(project, p.plan(project, {})),
+    /Refusing symbolic link/,
+  );
+  const data = path.join(root, ".sect/studio");
+  fs.mkdirSync(data);
+  link(".sect/studio/history");
+  const planted = { revision: "../../../outside/pwn", source: "" };
+  fs.writeFileSync(path.join(data, "bad.sect.json"), JSON.stringify(planted));
+  const s = require("../lib/server").serve({ root: data, port: 0, token: "" });
+  await new Promise((ok) => s.once("listening", ok));
+  const put = (name, base) =>
+    fetch(`http://127.0.0.1:${s.address().port}/api/files/${name}`, {
+      method: "PUT",
+      headers: { "X-Sect-Client": "studio" },
+      body: JSON.stringify({ source: 'section "A"', base }),
+    });
+  assert.equal((await put("bad.sect", planted.revision)).status, 400);
+  assert.equal((await put("new.sect", 0)).status, 400);
+  s.close();
+  assert.deepEqual(fs.readdirSync(outside), []);
+  fs.rmSync(base, { recursive: true, force: true, maxRetries: 5 });
+});

@@ -14,35 +14,38 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: npm
       - name: Tag matches the package version
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run package
       - name: Create the release
         run: |
           awk '/^## /{n++} n==1 && !/^## /' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" dist-release/* --title "Sect ${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+          gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" dist-release/* --title "Sect ${GITHUB_REF_NAME#v}" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
   marketplace:
     needs: github
     if: vars.MARKETPLACE_PUBLISH == 'true'
     runs-on: ubuntu-latest
+    environment: marketplace
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: gh release download "$GITHUB_REF_NAME" --pattern "*.vsix"
+      - run: npm ci --ignore-scripts
+      - run: gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --pattern "*.vsix"
         env:
           GH_TOKEN: ${{ github.token }}
       - run: npx vsce publish --oidc --packagePath sect-vscode-*.vsix
