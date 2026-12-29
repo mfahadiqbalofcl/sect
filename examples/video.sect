@@ -1,0 +1,22 @@
+section "Video"
+class: video
+
+setting heading : text default="Watch the film" "Heading"
+setting film : video_url accept=[youtube,vimeo] "Video link"
+
+markup ```liquid
+<h2>{{ @heading | escape }}</h2>
+{% if @film != blank %}
+  {% case @film.type %}
+    {% when 'youtube' %}
+      {% assign player = 'https://www.youtube-nocookie.com/embed/' | append: @film.id %}
+    {% when 'vimeo' %}
+      {% assign player = 'https://player.vimeo.com/video/' | append: @film.id %}
+  {% endcase %}
+  <iframe class="video__frame" src="{{ player }}" title="{{ @heading | escape }}" loading="lazy" allowfullscreen></iframe>
+{% endif %}
+```
+
+stylesheet ```css
+.video__frame { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+```

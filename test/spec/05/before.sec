@@ -1,0 +1,9 @@
+section "Slides"
+limit: 4
+block slide "Slide"
+setting title : text "Title"
+markup ```
+{% for block in blocks %}
+  <p {{ block.shopify_attributes }}>{{ @@title | escape }}</p>
+{% endfor %}
+```

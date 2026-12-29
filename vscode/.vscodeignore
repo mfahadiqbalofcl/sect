@@ -1,4 +1,3 @@
-sect.js.map
-*.vsix
-node_modules/
-.DS_Store
+.vscode/**
+extension.js
+**/*.map

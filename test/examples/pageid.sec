@@ -1,0 +1,6 @@
+section "Link"
+setting page : page "Page"
+setting title : text "Title"
+markup ```
+<a href="{{ @page.url }}">{{ section.settings['title'] }}</a>
+```

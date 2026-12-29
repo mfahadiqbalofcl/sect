@@ -1,0 +1,5 @@
+section "Ratio"
+setting ratio : select options=[wide:16:9 wide,"tall":"Tall, slim"] "Ratio"
+markup ```
+{{ @ratio }}
+```

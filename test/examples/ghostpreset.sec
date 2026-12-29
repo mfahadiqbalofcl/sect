@@ -1,0 +1,6 @@
+section "Preset"
+preset: slide ghost
+block slide
+markup ```
+{% for block in blocks %}<i {{ block.shopify_attributes }}></i>{% endfor %}
+```

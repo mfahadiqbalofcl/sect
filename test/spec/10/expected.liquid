@@ -1,0 +1,19 @@
+<h2>{{ section.settings.hero_heading | escape }}</h2>
+
+{% schema %}
+{
+  "name": "Title",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Title"
+    }
+  ]
+}
+{% endschema %}

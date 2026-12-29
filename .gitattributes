@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+web/dist/** linguist-generated
+vscode/dist/** linguist-generated
+*.sec linguist-language=Liquid
+*.sect linguist-language=Liquid

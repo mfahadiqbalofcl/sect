@@ -1,0 +1,19 @@
+<p>{{ section.settings.heading | escape }}</p>
+
+{% schema %}
+{
+  "name": "Caption",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Caption"
+    }
+  ]
+}
+{% endschema %}

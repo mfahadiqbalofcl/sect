@@ -1,0 +1,6 @@
+section "Grid"
+setting columns : select options=[2,3,4] default=3 "Columns"
+setting year : text default=2027 "Year"
+markup ```
+{{ @columns }} {{ @year }}
+```

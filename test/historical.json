@@ -1,0 +1,1223 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "summary": {
+    "total": 43,
+    "compiled": 34,
+    "threw": 9,
+    "silent": 28,
+    "withReturnedWarnings": 5,
+    "withConsoleWarnings": 1,
+    "matches": 8,
+    "comparisons": 8
+  },
+  "cli": {
+    "sectDirectExit": 0,
+    "sectOnlyFolderExit": 2,
+    "secEditSeen": true,
+    "sectEditSeen": false,
+    "helpCreatedFile": true,
+    "duplicateTitleExit": 0,
+    "sameTitleOutputs": 1,
+    "directoryStdoutHasSummary": true,
+    "outputSameAsInputOverwrites": true
+  },
+  "warmCompile": {
+    "hero": {
+      "bytes": 1746,
+      "medianMs": 0.1273,
+      "p95Ms": 1.4655
+    },
+    "kitchen": {
+      "bytes": 1455,
+      "medianMs": 0.092,
+      "p95Ms": 0.7091
+    },
+    "featured-collection": {
+      "bytes": 1548,
+      "medianMs": 0.0456,
+      "p95Ms": 0.8376
+    }
+  },
+  "results": {
+    "afterblock": {
+      "ok": true,
+      "warnings": [
+        "markup uses @heading but no section setting \"heading\" is declared",
+        "block setting \"heading\" is declared but never used in markup"
+      ],
+      "messages": [],
+      "liquid": "{{ section.settings.heading }}{% for block in section.blocks %}<i {{ block.shopify_attributes }}>{{ block.settings.label }}</i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Order\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"item\",\n      \"name\": \"Item\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"label\",\n          \"label\": \"Label\"\n        },\n        {\n          \"type\": \"header\",\n          \"content\": \"Section options\"\n        },\n        {\n          \"type\": \"text\",\n          \"id\": \"heading\",\n          \"label\": \"Heading\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Order\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Order",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "item",
+            "name": "Item",
+            "settings": [
+              {
+                "type": "text",
+                "id": "label",
+                "label": "Label"
+              },
+              {
+                "type": "header",
+                "content": "Section options"
+              },
+              {
+                "type": "text",
+                "id": "heading",
+                "label": "Heading"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Order"
+          }
+        ]
+      }
+    },
+    "appblock": {
+      "ok": false,
+      "message": "line 2: block header must be:  block <type> [\"Name\"]",
+      "messages": []
+    },
+    "atfix": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<style>\n  {{ '@' }}media (min-width: 750px) { h2 { font-size: 40px; } }\n</style>\n<h2>{{ section.settings.heading }}</h2>\n<a href=\"mailto:help&#64;example.com\">Email us</a>\n<button x-on:click=\"open = true\">Open</button>\n\n{% schema %}\n{\n  \"name\": \"Contact\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Contact\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Contact",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Contact"
+          }
+        ]
+      }
+    },
+    "atmedia": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<style>\n  .banner { padding: 40px; }\n  section.settings.media (min-width: 750px) { .banner { padding: 80px; } }\n  section.settings.keyframes fade { to { opacity: 1; } }\n</style>\n<h2 class=\"banner\">{{ section.settings.heading }}</h2>\n\n{% schema %}\n{\n  \"name\": \"Banner\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Banner\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Banner",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Banner"
+          }
+        ]
+      }
+    },
+    "bare": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<h1>section.settings.heading</h1>\n\n{% schema %}\n{\n  \"name\": \"Welcome\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\",\n      \"default\": \"Hello\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Welcome\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Welcome",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Hello"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Welcome"
+          }
+        ]
+      }
+    },
+    "colonlabel": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{{ section.settings.ratio }}\n\n{% schema %}\n{\n  \"name\": \"Ratio\",\n  \"settings\": [\n    {\n      \"type\": \"select\",\n      \"id\": \"ratio\",\n      \"label\": \"Ratio\",\n      \"options\": [\n        {\n          \"value\": \"wide\",\n          \"label\": \"16\"\n        },\n        {\n          \"value\": \"\\\"tall\\\"\",\n          \"label\": \"\\\"Tall\"\n        },\n        {\n          \"value\": \"slim\\\"\",\n          \"label\": \"Slim\\\"\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Ratio\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Ratio",
+        "settings": [
+          {
+            "type": "select",
+            "id": "ratio",
+            "label": "Ratio",
+            "options": [
+              {
+                "value": "wide",
+                "label": "16"
+              },
+              {
+                "value": "\"tall\"",
+                "label": "\"Tall"
+              },
+              {
+                "value": "slim\"",
+                "label": "Slim\""
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Ratio"
+          }
+        ]
+      }
+    },
+    "colontitle": {
+      "ok": false,
+      "message": "missing  section \"Title\"",
+      "messages": []
+    },
+    "contentfor": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<h2>{{ section.settings.heading }}</h2>\n{% content_for 'blocks' %}\n\n{% schema %}\n{\n  \"name\": \"Any blocks\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Any blocks\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Any blocks",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Any blocks"
+          }
+        ]
+      }
+    },
+    "directive": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<h1>Hero</h1>\n\n{% schema %}\n{\n  \"name\": \"Hero\",\n  \"settings\": [],\n  \"presets\": [\n    {\n      \"name\": \"Hero\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Hero",
+        "settings": [],
+        "presets": [
+          {
+            "name": "Hero"
+          }
+        ]
+      },
+      "exact": true
+    },
+    "dup": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{{ section.settings.heading }}{% for block in section.blocks %}<i {{ block.shopify_attributes }}></i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Twice\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"First\"\n    },\n    {\n      \"type\": \"textarea\",\n      \"id\": \"heading\",\n      \"label\": \"Second\"\n    }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"a\",\n      \"name\": \"A\",\n      \"settings\": []\n    },\n    {\n      \"type\": \"a\",\n      \"name\": \"A\",\n      \"settings\": []\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Twice\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Twice",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "First"
+          },
+          {
+            "type": "textarea",
+            "id": "heading",
+            "label": "Second"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "a",
+            "name": "A",
+            "settings": []
+          },
+          {
+            "type": "a",
+            "name": "A",
+            "settings": []
+          }
+        ],
+        "presets": [
+          {
+            "name": "Twice"
+          }
+        ]
+      }
+    },
+    "email": {
+      "ok": true,
+      "warnings": [
+        "markup uses @example but no section setting \"example\" is declared",
+        "markup uses @click but no section setting \"click\" is declared",
+        "markup uses @context but no section setting \"context\" is declared",
+        "markup uses @type but no section setting \"type\" is declared"
+      ],
+      "messages": [],
+      "liquid": "<h2>{{ section.settings.heading }}</h2>\n<a href=\"mailto:helpsection.settings.example.com\">Email us</a>\n<button section.settings.click=\"open = true\">Open</button>\n<script type=\"application/ld+json\">{ \"section.settings.context\": \"https://schema.org\", \"section.settings.type\": \"Store\" }</script>\n\n{% schema %}\n{\n  \"name\": \"Contact\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Contact\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Contact",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Contact"
+          }
+        ]
+      }
+    },
+    "emptymarkup": {
+      "ok": false,
+      "message": "missing a markup ``` ... ``` block",
+      "messages": []
+    },
+    "featured-collection": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<section class=\"featured-collection\">\n  <div class=\"featured-collection__head\">\n    <h2>{{ section.settings.title }}</h2>\n    {% if section.settings.collection != blank %}\n      <a href=\"{{ section.settings.collection.url }}\">{{ section.settings.cta_text }}</a>\n    {% endif %}\n  </div>\n\n  <ul class=\"product-grid\" style=\"--cols: {{ section.settings.columns }}\">\n    {% for product in section.settings.collection.products limit: section.settings.count %}\n      <li class=\"product-card\">\n        <a href=\"{{ product.url }}\">\n          {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}\n          <span class=\"product-card__title\">{{ product.title }}</span>\n          {% if section.settings.show_price %}<span class=\"product-card__price\">{{ product.price | money }}</span>{% endif %}\n        </a>\n      </li>\n    {% else %}\n      <li class=\"product-grid__empty\">Pick a collection in the theme editor.</li>\n    {% endfor %}\n  </ul>\n</section>\n\n{% schema %}\n{\n  \"name\": \"Featured Collection\",\n  \"class\": \"featured-collection\",\n  \"settings\": [\n    {\n      \"type\": \"collection\",\n      \"id\": \"collection\",\n      \"label\": \"Collection\"\n    },\n    {\n      \"type\": \"text\",\n      \"id\": \"title\",\n      \"label\": \"Heading\",\n      \"default\": \"Featured\"\n    },\n    {\n      \"type\": \"range\",\n      \"id\": \"count\",\n      \"label\": \"Products to show\",\n      \"min\": 2,\n      \"max\": 12,\n      \"step\": 1,\n      \"default\": 4\n    },\n    {\n      \"type\": \"range\",\n      \"id\": \"columns\",\n      \"label\": \"Columns on desktop\",\n      \"min\": 2,\n      \"max\": 6,\n      \"step\": 1,\n      \"default\": 4\n    },\n    {\n      \"type\": \"checkbox\",\n      \"id\": \"show_price\",\n      \"label\": \"Show price\",\n      \"default\": true\n    },\n    {\n      \"type\": \"header\",\n      \"content\": \"Layout\"\n    },\n    {\n      \"type\": \"text\",\n      \"id\": \"cta_text\",\n      \"label\": \"View-all label\",\n      \"default\": \"View all\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Featured Collection\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Featured Collection",
+        "class": "featured-collection",
+        "settings": [
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Featured"
+          },
+          {
+            "type": "range",
+            "id": "count",
+            "label": "Products to show",
+            "min": 2,
+            "max": 12,
+            "step": 1,
+            "default": 4
+          },
+          {
+            "type": "range",
+            "id": "columns",
+            "label": "Columns on desktop",
+            "min": 2,
+            "max": 6,
+            "step": 1,
+            "default": 4
+          },
+          {
+            "type": "checkbox",
+            "id": "show_price",
+            "label": "Show price",
+            "default": true
+          },
+          {
+            "type": "header",
+            "content": "Layout"
+          },
+          {
+            "type": "text",
+            "id": "cta_text",
+            "label": "View-all label",
+            "default": "View all"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Featured Collection"
+          }
+        ]
+      },
+      "exact": true
+    },
+    "fencehtml": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "setting heading : text \"Heading\"\n\n{% schema %}\n{\n  \"name\": \"Lost\",\n  \"settings\": [],\n  \"presets\": [\n    {\n      \"name\": \"Lost\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Lost",
+        "settings": [],
+        "presets": [
+          {
+            "name": "Lost"
+          }
+        ]
+      }
+    },
+    "fencehtml2": {
+      "ok": false,
+      "message": "line 4: markup fence ``` never closed",
+      "messages": []
+    },
+    "ghostpreset": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% for block in section.blocks %}<i {{ block.shopify_attributes }}></i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Preset\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"slide\",\n      \"name\": \"Slide\",\n      \"settings\": []\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Preset\",\n      \"blocks\": [\n        {\n          \"type\": \"slide\"\n        },\n        {\n          \"type\": \"ghost\"\n        }\n      ]\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Preset",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "slide",
+            "name": "Slide",
+            "settings": []
+          }
+        ],
+        "presets": [
+          {
+            "name": "Preset",
+            "blocks": [
+              {
+                "type": "slide"
+              },
+              {
+                "type": "ghost"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "hero": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<div class=\"hero-banner hero-banner--{{ section.settings.align }}\"\n     style=\"min-height: {{ section.settings.height }}px\">\n  {% if section.settings.bg %}\n    {{ section.settings.bg | image_url: width: 2200 | image_tag: class: 'hero-banner__bg', loading: 'lazy', alt: section.settings.heading }}\n  {% endif %}\n  <div class=\"hero-banner__overlay\" style=\"opacity: {{ section.settings.overlay | divided_by: 100.0 }}\"></div>\n\n  <div class=\"hero-banner__inner\">\n    <h1 class=\"hero-banner__title\">{{ section.settings.heading }}</h1>\n    <div class=\"hero-banner__text\">{{ section.settings.subheading }}</div>\n\n    {% if section.blocks.size > 0 %}\n      <div class=\"hero-banner__actions\">\n        {% for block in section.blocks %}\n          <a class=\"btn btn--{{ block.settings.style }}\" href=\"{{ block.settings.link }}\" {{ block.shopify_attributes }}>\n            {{ block.settings.label }}\n          </a>\n        {% endfor %}\n      </div>\n    {% endif %}\n  </div>\n</div>\n\n{% schema %}\n{\n  \"name\": \"Hero Banner\",\n  \"tag\": \"section\",\n  \"class\": \"hero-banner\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\",\n      \"default\": \"Welcome to the shop\"\n    },\n    {\n      \"type\": \"richtext\",\n      \"id\": \"subheading\",\n      \"label\": \"Subheading\"\n    },\n    {\n      \"type\": \"image_picker\",\n      \"id\": \"bg\",\n      \"label\": \"Background image\"\n    },\n    {\n      \"type\": \"range\",\n      \"id\": \"overlay\",\n      \"label\": \"Overlay opacity\",\n      \"min\": 0,\n      \"max\": 100,\n      \"step\": 5,\n      \"unit\": \"%\",\n      \"default\": 40\n    },\n    {\n      \"type\": \"select\",\n      \"id\": \"align\",\n      \"label\": \"Text alignment\",\n      \"options\": [\n        {\n          \"value\": \"left\",\n          \"label\": \"Left\"\n        },\n        {\n          \"value\": \"center\",\n          \"label\": \"Center\"\n        },\n        {\n          \"value\": \"right\",\n          \"label\": \"Right\"\n        }\n      ],\n      \"default\": \"center\"\n    },\n    {\n      \"type\": \"range\",\n      \"id\": \"height\",\n      \"label\": \"Section height\",\n      \"min\": 200,\n      \"max\": 900,\n      \"step\": 20,\n      \"unit\": \"px\",\n      \"default\": 520\n    }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"cta\",\n      \"name\": \"Call to action\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"label\",\n          \"label\": \"Button label\",\n          \"default\": \"Shop now\"\n        },\n        {\n          \"type\": \"url\",\n          \"id\": \"link\",\n          \"label\": \"Button link\"\n        },\n        {\n          \"type\": \"select\",\n          \"id\": \"style\",\n          \"label\": \"Button style\",\n          \"options\": [\n            {\n              \"value\": \"primary\",\n              \"label\": \"Primary\"\n            },\n            {\n              \"value\": \"secondary\",\n              \"label\": \"Secondary\"\n            }\n          ],\n          \"default\": \"primary\"\n        }\n      ]\n    }\n  ],\n  \"max_blocks\": 3,\n  \"presets\": [\n    {\n      \"name\": \"Hero Banner\",\n      \"blocks\": [\n        {\n          \"type\": \"cta\"\n        }\n      ]\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Hero Banner",
+        "tag": "section",
+        "class": "hero-banner",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Welcome to the shop"
+          },
+          {
+            "type": "richtext",
+            "id": "subheading",
+            "label": "Subheading"
+          },
+          {
+            "type": "image_picker",
+            "id": "bg",
+            "label": "Background image"
+          },
+          {
+            "type": "range",
+            "id": "overlay",
+            "label": "Overlay opacity",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "unit": "%",
+            "default": 40
+          },
+          {
+            "type": "select",
+            "id": "align",
+            "label": "Text alignment",
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "range",
+            "id": "height",
+            "label": "Section height",
+            "min": 200,
+            "max": 900,
+            "step": 20,
+            "unit": "px",
+            "default": 520
+          }
+        ],
+        "blocks": [
+          {
+            "type": "cta",
+            "name": "Call to action",
+            "settings": [
+              {
+                "type": "text",
+                "id": "label",
+                "label": "Button label",
+                "default": "Shop now"
+              },
+              {
+                "type": "url",
+                "id": "link",
+                "label": "Button link"
+              },
+              {
+                "type": "select",
+                "id": "style",
+                "label": "Button style",
+                "options": [
+                  {
+                    "value": "primary",
+                    "label": "Primary"
+                  },
+                  {
+                    "value": "secondary",
+                    "label": "Secondary"
+                  }
+                ],
+                "default": "primary"
+              }
+            ]
+          }
+        ],
+        "max_blocks": 3,
+        "presets": [
+          {
+            "name": "Hero Banner",
+            "blocks": [
+              {
+                "type": "cta"
+              }
+            ]
+          }
+        ]
+      },
+      "exact": true
+    },
+    "inlinecomment": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% for block in section.blocks %}<i {{ block.shopify_attributes }}></i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Logos\",\n  \"class\": \"logos # the wrapper\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"logo\",\n      \"name\": \"Logo\",\n      \"settings\": []\n    }\n  ],\n  \"max_blocks\": null,\n  \"presets\": [\n    {\n      \"name\": \"Logos\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Logos",
+        "class": "logos # the wrapper",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "logo",
+            "name": "Logo",
+            "settings": []
+          }
+        ],
+        "max_blocks": null,
+        "presets": [
+          {
+            "name": "Logos"
+          }
+        ]
+      }
+    },
+    "innerfence": {
+      "ok": false,
+      "message": "line 5: don't understand: code",
+      "messages": []
+    },
+    "kitchen": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<div class=\"feature-list {{ section.settings.width }}\" style=\"--cols: {{ section.settings.columns }}; --accent: {{ section.settings.accent }}\">\n  <h2>{{ section.settings.heading }}</h2>\n  {{ section.settings.intro }}\n  {% if section.settings.show_line %}<hr>{% endif %}\n  {% for block in section.blocks %}\n    {% case block.type %}\n      {% when 'feature' %}\n        <div {{ block.shopify_attributes }}>\n          {% if block.settings.icon %}{{ block.settings.icon | image_url: width: 200 | image_tag }}{% endif %}\n          <h3>{{ block.settings.title }}</h3>\n        </div>\n      {% when 'quote' %}\n        <blockquote {{ block.shopify_attributes }}>{{ block.settings.text }}</blockquote>\n    {% endcase %}\n  {% endfor %}\n</div>\n\n{% schema %}\n{\n  \"name\": \"Feature List\",\n  \"tag\": \"section\",\n  \"class\": \"feature-list\",\n  \"settings\": [\n    {\n      \"type\": \"header\",\n      \"content\": \"Content\"\n    },\n    {\n      \"type\": \"paragraph\",\n      \"content\": \"Add up to six items.\"\n    },\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\",\n      \"info\": \"Shown above the list\",\n      \"default\": \"Why shop with us\"\n    },\n    {\n      \"type\": \"richtext\",\n      \"id\": \"intro\",\n      \"label\": \"Intro\",\n      \"default\": \"<p>Three good reasons.</p>\"\n    },\n    {\n      \"type\": \"header\",\n      \"content\": \"Look\"\n    },\n    {\n      \"type\": \"range\",\n      \"id\": \"columns\",\n      \"label\": \"Columns\",\n      \"min\": 1,\n      \"max\": 4,\n      \"step\": 1,\n      \"default\": 3\n    },\n    {\n      \"type\": \"select\",\n      \"id\": \"width\",\n      \"label\": \"Width\",\n      \"options\": [\n        {\n          \"value\": \"page-width\",\n          \"label\": \"Page width\"\n        },\n        {\n          \"value\": \"full-width\",\n          \"label\": \"Full width\"\n        }\n      ],\n      \"default\": \"page-width\"\n    },\n    {\n      \"type\": \"color\",\n      \"id\": \"accent\",\n      \"label\": \"Accent colour\",\n      \"default\": \"#1c3aa8\"\n    },\n    {\n      \"type\": \"checkbox\",\n      \"id\": \"show_line\",\n      \"label\": \"Show divider\",\n      \"default\": true\n    }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"feature\",\n      \"name\": \"Feature\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"title\",\n          \"label\": \"Title\",\n          \"default\": \"Fast delivery\"\n        },\n        {\n          \"type\": \"image_picker\",\n          \"id\": \"icon\",\n          \"label\": \"Icon\"\n        }\n      ]\n    },\n    {\n      \"type\": \"quote\",\n      \"name\": \"Quote\",\n      \"settings\": [\n        {\n          \"type\": \"textarea\",\n          \"id\": \"text\",\n          \"label\": \"Quote\",\n          \"default\": \"Great shop.\"\n        }\n      ]\n    }\n  ],\n  \"max_blocks\": 6,\n  \"presets\": [\n    {\n      \"name\": \"Feature List\",\n      \"blocks\": [\n        {\n          \"type\": \"feature\"\n        },\n        {\n          \"type\": \"feature\"\n        },\n        {\n          \"type\": \"quote\"\n        }\n      ]\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Feature List",
+        "tag": "section",
+        "class": "feature-list",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Content"
+          },
+          {
+            "type": "paragraph",
+            "content": "Add up to six items."
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "info": "Shown above the list",
+            "default": "Why shop with us"
+          },
+          {
+            "type": "richtext",
+            "id": "intro",
+            "label": "Intro",
+            "default": "<p>Three good reasons.</p>"
+          },
+          {
+            "type": "header",
+            "content": "Look"
+          },
+          {
+            "type": "range",
+            "id": "columns",
+            "label": "Columns",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "default": 3
+          },
+          {
+            "type": "select",
+            "id": "width",
+            "label": "Width",
+            "options": [
+              {
+                "value": "page-width",
+                "label": "Page width"
+              },
+              {
+                "value": "full-width",
+                "label": "Full width"
+              }
+            ],
+            "default": "page-width"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent colour",
+            "default": "#1c3aa8"
+          },
+          {
+            "type": "checkbox",
+            "id": "show_line",
+            "label": "Show divider",
+            "default": true
+          }
+        ],
+        "blocks": [
+          {
+            "type": "feature",
+            "name": "Feature",
+            "settings": [
+              {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Fast delivery"
+              },
+              {
+                "type": "image_picker",
+                "id": "icon",
+                "label": "Icon"
+              }
+            ]
+          },
+          {
+            "type": "quote",
+            "name": "Quote",
+            "settings": [
+              {
+                "type": "textarea",
+                "id": "text",
+                "label": "Quote",
+                "default": "Great shop."
+              }
+            ]
+          }
+        ],
+        "max_blocks": 6,
+        "presets": [
+          {
+            "name": "Feature List",
+            "blocks": [
+              {
+                "type": "feature"
+              },
+              {
+                "type": "feature"
+              },
+              {
+                "type": "quote"
+              }
+            ]
+          }
+        ]
+      },
+      "exact": true
+    },
+    "limit": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% for block in section.blocks %}<i {{ block.shopify_attributes }}>{{ block.settings.image }}</i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Logos\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"logo\",\n      \"name\": \"Logo\",\n      \"settings\": [\n        {\n          \"type\": \"image_picker\",\n          \"id\": \"image\",\n          \"label\": \"Image\"\n        }\n      ]\n    }\n  ],\n  \"max_blocks\": 1,\n  \"presets\": [\n    {\n      \"name\": \"Logos\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Logos",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "logo",
+            "name": "Logo",
+            "settings": [
+              {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image"
+              }
+            ]
+          }
+        ],
+        "max_blocks": 1,
+        "presets": [
+          {
+            "name": "Logos"
+          }
+        ]
+      }
+    },
+    "loopdash": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{%- for block in blocks -%}\n  <p {{ block.shopify_attributes }}>{{ block.settings.title }}</p>\n{%- endfor -%}\n{% for block in blocks limit: 2 %}<i>{{ block.settings.title }}</i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Slides\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"slide\",\n      \"name\": \"Slide\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"title\",\n          \"label\": \"Title\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Slides\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Slides",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "slide",
+            "name": "Slide",
+            "settings": [
+              {
+                "type": "text",
+                "id": "title",
+                "label": "Title"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Slides"
+          }
+        ]
+      }
+    },
+    "loopvar": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% for slide in section.blocks %}\n  <p {{ slide.shopify_attributes }}>{{ block.settings.title }}</p>\n{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Slides\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"slide\",\n      \"name\": \"Slide\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"title\",\n          \"label\": \"Title\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Slides\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Slides",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "slide",
+            "name": "Slide",
+            "settings": [
+              {
+                "type": "text",
+                "id": "title",
+                "label": "Title"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Slides"
+          }
+        ]
+      }
+    },
+    "minimal": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<p>Hello</p>\n\n{% schema %}\n{\n  \"name\": \"Tiny\",\n  \"settings\": [],\n  \"presets\": [\n    {\n      \"name\": \"Tiny\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Tiny",
+        "settings": [],
+        "presets": [
+          {
+            "name": "Tiny"
+          }
+        ]
+      },
+      "exact": true
+    },
+    "nestedloop": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% for product in section.settings.products %}\n  {% for block in section.blocks %}\n    <i {{ block.shopify_attributes }}>{{ product.title }} {{ block.settings.label }}</i>\n  {% endfor %}\n{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Grid\",\n  \"settings\": [\n    {\n      \"type\": \"product_list\",\n      \"id\": \"products\",\n      \"label\": \"Products\"\n    }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"badge\",\n      \"name\": \"Badge\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"label\",\n          \"label\": \"Label\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Grid\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Grid",
+        "settings": [
+          {
+            "type": "product_list",
+            "id": "products",
+            "label": "Products"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "badge",
+            "name": "Badge",
+            "settings": [
+              {
+                "type": "text",
+                "id": "label",
+                "label": "Label"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Grid"
+          }
+        ]
+      }
+    },
+    "neverclosed": {
+      "ok": false,
+      "message": "line 2: markup fence ``` never closed",
+      "messages": []
+    },
+    "neveropened": {
+      "ok": false,
+      "message": "line 2: markup fence ``` never opened",
+      "messages": []
+    },
+    "noattr": {
+      "ok": true,
+      "warnings": [
+        "markup uses @@missing but no block setting \"missing\" is declared",
+        "block loop has no {{ block.shopify_attributes }} — the theme editor needs it to select blocks"
+      ],
+      "messages": [],
+      "liquid": "{% for block in section.blocks %}<i>{{ block.settings.label }}{{ block.settings.missing }}</i>{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Loop\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"item\",\n      \"name\": \"Item\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"label\",\n          \"label\": \"Label\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Loop\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Loop",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "item",
+            "name": "Item",
+            "settings": [
+              {
+                "type": "text",
+                "id": "label",
+                "label": "Label"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Loop"
+          }
+        ]
+      }
+    },
+    "nomarkup": {
+      "ok": false,
+      "message": "missing a markup ``` ... ``` block",
+      "messages": []
+    },
+    "notitle": {
+      "ok": false,
+      "message": "missing  section \"Title\"",
+      "messages": []
+    },
+    "ownschema": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<h2>{{ section.settings.heading }}</h2>\n{% schema %}\n{ \"name\": \"Mine\", \"limit\": 1 }\n{% endschema %}\n\n{% schema %}\n{\n  \"name\": \"Mine\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Mine\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Mine",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Mine"
+          }
+        ]
+      },
+      "exact": true
+    },
+    "pageid": {
+      "ok": true,
+      "warnings": [
+        "setting \"page\" is declared but never used in markup",
+        "setting \"title\" is declared but never used in markup"
+      ],
+      "messages": [],
+      "liquid": "<a href=\"{{ section.settings.page.url }}\">{{ section.settings['title'] }}</a>\n\n{% schema %}\n{\n  \"name\": \"Link\",\n  \"settings\": [\n    {\n      \"type\": \"page\",\n      \"id\": \"page\",\n      \"label\": \"Page\"\n    },\n    {\n      \"type\": \"text\",\n      \"id\": \"title\",\n      \"label\": \"Title\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Link\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Link",
+        "settings": [
+          {
+            "type": "page",
+            "id": "page",
+            "label": "Page"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Link"
+          }
+        ]
+      }
+    },
+    "promo-strip": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<div class=\"promo-strip\">\n  <a href=\"{{ section.settings.link }}\">{{ section.settings.heading }}</a>\n</div>\n\n{% schema %}\n{\n  \"name\": \"Promo Strip\",\n  \"class\": \"promo-strip\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\",\n      \"default\": \"Free delivery this week\"\n    },\n    {\n      \"type\": \"url\",\n      \"id\": \"link\",\n      \"label\": \"Where it links to\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Promo Strip\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Promo Strip",
+        "class": "promo-strip",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Free delivery this week"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Where it links to"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Promo Strip"
+          }
+        ]
+      },
+      "exact": true
+    },
+    "rangenodef": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{{ section.settings.gap }}\n\n{% schema %}\n{\n  \"name\": \"Space\",\n  \"settings\": [\n    {\n      \"type\": \"range\",\n      \"id\": \"gap\",\n      \"label\": \"Gap\",\n      \"min\": 0,\n      \"max\": 40\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Space\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Space",
+        "settings": [
+          {
+            "type": "range",
+            "id": "gap",
+            "label": "Gap",
+            "min": 0,
+            "max": 40
+          }
+        ],
+        "presets": [
+          {
+            "name": "Space"
+          }
+        ]
+      }
+    },
+    "selectnum": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{{ section.settings.columns }} {{ section.settings.year }}\n\n{% schema %}\n{\n  \"name\": \"Grid\",\n  \"settings\": [\n    {\n      \"type\": \"select\",\n      \"id\": \"columns\",\n      \"label\": \"Columns\",\n      \"options\": [\n        {\n          \"value\": \"2\",\n          \"label\": \"2\"\n        },\n        {\n          \"value\": \"3\",\n          \"label\": \"3\"\n        },\n        {\n          \"value\": \"4\",\n          \"label\": \"4\"\n        }\n      ],\n      \"default\": 3\n    },\n    {\n      \"type\": \"text\",\n      \"id\": \"year\",\n      \"label\": \"Year\",\n      \"default\": 2027\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Grid\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Grid",
+        "settings": [
+          {
+            "type": "select",
+            "id": "columns",
+            "label": "Columns",
+            "options": [
+              {
+                "value": "2",
+                "label": "2"
+              },
+              {
+                "value": "3",
+                "label": "3"
+              },
+              {
+                "value": "4",
+                "label": "4"
+              }
+            ],
+            "default": 3
+          },
+          {
+            "type": "text",
+            "id": "year",
+            "label": "Year",
+            "default": 2027
+          }
+        ],
+        "presets": [
+          {
+            "name": "Grid"
+          }
+        ]
+      }
+    },
+    "sigils": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<h2 style=\"font-size: {{ section.settings.title_size }}px\">{{ section.settings.title }}</h2>\n{% for block in section.blocks %}\n  <p {{ block.shopify_attributes }}>{{ block.settings.label }}</p>\n{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Sigils\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"title\",\n      \"label\": \"Title\"\n    },\n    {\n      \"type\": \"number\",\n      \"id\": \"title_size\",\n      \"label\": \"Title Size\",\n      \"default\": 20\n    }\n  ],\n  \"blocks\": [\n    {\n      \"type\": \"item\",\n      \"name\": \"Item\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"label\",\n          \"label\": \"Label\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Sigils\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Sigils",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "number",
+            "id": "title_size",
+            "label": "Title Size",
+            "default": 20
+          }
+        ],
+        "blocks": [
+          {
+            "type": "item",
+            "name": "Item",
+            "settings": [
+              {
+                "type": "text",
+                "id": "label",
+                "label": "Label"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Sigils"
+          }
+        ]
+      }
+    },
+    "stylesheet": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<h2 class=\"styled\">{{ section.settings.heading }}</h2>\n{% stylesheet %}\n  section.settings.media (max-width: 600px) { .styled { display: none; } }\n{% endstylesheet %}\n\n{% schema %}\n{\n  \"name\": \"Styled\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Styled\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Styled",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Styled"
+          }
+        ]
+      }
+    },
+    "twomarkup": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "<p>second</p>\n\n{% schema %}\n{\n  \"name\": \"Two\",\n  \"settings\": [],\n  \"presets\": [\n    {\n      \"name\": \"Two\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Two",
+        "settings": [],
+        "presets": [
+          {
+            "name": "Two"
+          }
+        ]
+      },
+      "exact": true
+    },
+    "typo": {
+      "ok": true,
+      "warnings": [
+        "markup uses @headng but no section setting \"headng\" is declared",
+        "setting \"heading\" is declared but never used in markup"
+      ],
+      "messages": [],
+      "liquid": "<h1>{{ section.settings.headng }}</h1>\n\n{% schema %}\n{\n  \"name\": \"Typo\",\n  \"settings\": [\n    {\n      \"type\": \"text\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Typo\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Typo",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Typo"
+          }
+        ]
+      }
+    },
+    "unknowntype": {
+      "ok": true,
+      "warnings": [],
+      "messages": [
+        "  ! line 2: unknown setting type \"txet\" (passed through anyway)"
+      ],
+      "liquid": "{{ section.settings.heading }}\n\n{% schema %}\n{\n  \"name\": \"Types\",\n  \"settings\": [\n    {\n      \"type\": \"txet\",\n      \"id\": \"heading\",\n      \"label\": \"Heading\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Types\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Types",
+        "settings": [
+          {
+            "type": "txet",
+            "id": "heading",
+            "label": "Heading"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Types"
+          }
+        ]
+      }
+    },
+    "video": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{{ section.settings.film.id }}\n\n{% schema %}\n{\n  \"name\": \"Film\",\n  \"settings\": [\n    {\n      \"type\": \"video_url\",\n      \"id\": \"film\",\n      \"label\": \"Video link\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Film\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Film",
+        "settings": [
+          {
+            "type": "video_url",
+            "id": "film",
+            "label": "Video link"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Film"
+          }
+        ]
+      }
+    },
+    "visible": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% if section.settings.show_badge %}<b>{{ section.settings.badge }}</b>{% endif %}\n\n{% schema %}\n{\n  \"name\": \"Offer\",\n  \"settings\": [\n    {\n      \"type\": \"checkbox\",\n      \"id\": \"show_badge\",\n      \"label\": \"Show badge\",\n      \"default\": true\n    },\n    {\n      \"type\": \"text\",\n      \"id\": \"badge\",\n      \"label\": \"Badge text\"\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Offer\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Offer",
+        "settings": [
+          {
+            "type": "checkbox",
+            "id": "show_badge",
+            "label": "Show badge",
+            "default": true
+          },
+          {
+            "type": "text",
+            "id": "badge",
+            "label": "Badge text"
+          }
+        ],
+        "presets": [
+          {
+            "name": "Offer"
+          }
+        ]
+      }
+    },
+    "wrongblock": {
+      "ok": true,
+      "warnings": [],
+      "messages": [],
+      "liquid": "{% for block in section.blocks %}\n  {% case block.type %}\n    {% when 'image' %}<p {{ block.shopify_attributes }}>{{ block.settings.text }}</p>\n    {% when 'words' %}<p {{ block.shopify_attributes }}>{{ block.settings.picture }}</p>\n  {% endcase %}\n{% endfor %}\n\n{% schema %}\n{\n  \"name\": \"Mix\",\n  \"settings\": [],\n  \"blocks\": [\n    {\n      \"type\": \"image\",\n      \"name\": \"Image\",\n      \"settings\": [\n        {\n          \"type\": \"image_picker\",\n          \"id\": \"picture\",\n          \"label\": \"Picture\"\n        }\n      ]\n    },\n    {\n      \"type\": \"words\",\n      \"name\": \"Words\",\n      \"settings\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"text\",\n          \"label\": \"Text\"\n        }\n      ]\n    }\n  ],\n  \"presets\": [\n    {\n      \"name\": \"Mix\"\n    }\n  ]\n}\n{% endschema %}\n",
+      "schema": {
+        "name": "Mix",
+        "settings": [],
+        "blocks": [
+          {
+            "type": "image",
+            "name": "Image",
+            "settings": [
+              {
+                "type": "image_picker",
+                "id": "picture",
+                "label": "Picture"
+              }
+            ]
+          },
+          {
+            "type": "words",
+            "name": "Words",
+            "settings": [
+              {
+                "type": "text",
+                "id": "text",
+                "label": "Text"
+              }
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "name": "Mix"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -3,87 +3,258 @@
   "name": "Sect",
   "scopeName": "source.sect",
   "patterns": [
-    { "include": "#comment" },
-    { "include": "#markup" },
-    { "include": "#section" },
-    { "include": "#block" },
-    { "include": "#setting" },
-    { "include": "#directive" },
-    { "include": "#markupKeyword" }
+    {
+      "match": "^\\s*(header|paragraph|endblock|use|preset|block\\s+@(?:theme|app))(?=\\s|$)",
+      "name": "keyword.control.sect"
+    },
+    {
+      "begin": "^\\s*(stylesheet)\\s+(`{3,})\\w*\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.stylesheet.sect"
+        },
+        "2": {
+          "name": "punctuation.definition.fence.sect"
+        }
+      },
+      "end": "^\\s*(\\2)\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.fence.sect"
+        }
+      },
+      "contentName": "meta.embedded.block.css",
+      "patterns": [
+        {
+          "include": "source.css"
+        }
+      ]
+    },
+    {
+      "begin": "^\\s*(javascript)\\s+(`{3,})\\w*\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.javascript.sect"
+        },
+        "2": {
+          "name": "punctuation.definition.fence.sect"
+        }
+      },
+      "end": "^\\s*(\\2)\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.fence.sect"
+        }
+      },
+      "contentName": "meta.embedded.block.javascript",
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#markup"
+    },
+    {
+      "include": "#section"
+    },
+    {
+      "include": "#block"
+    },
+    {
+      "include": "#setting"
+    },
+    {
+      "include": "#directive"
+    },
+    {
+      "include": "#markupKeyword"
+    }
   ],
   "repository": {
     "comment": {
-      "match": "(#|//).*$",
+      "match": "^\\s*(#|//).*$",
       "name": "comment.line.number-sign.sect"
     },
     "section": {
       "match": "^\\s*(section)\\s+(\"[^\"]*\")",
       "captures": {
-        "1": { "name": "keyword.control.section.sect" },
-        "2": { "name": "string.quoted.double.sect" }
+        "1": {
+          "name": "keyword.control.section.sect"
+        },
+        "2": {
+          "name": "string.quoted.double.sect"
+        }
       }
     },
     "block": {
-      "match": "^\\s*(block)\\s+([A-Za-z_][\\w-]*)\\s*(\"[^\"]*\")?",
+      "match": "^\\s*(block)\\s+([A-Za-z_][\\w-]*)\\s*(\"[^\"]*\")?(?:\\s*(@theme))?",
       "captures": {
-        "1": { "name": "keyword.control.block.sect" },
-        "2": { "name": "entity.name.type.block.sect" },
-        "3": { "name": "string.quoted.double.sect" }
+        "1": {
+          "name": "keyword.control.block.sect"
+        },
+        "2": {
+          "name": "entity.name.type.block.sect"
+        },
+        "3": {
+          "name": "string.quoted.double.sect"
+        },
+        "4": {
+          "name": "keyword.control.sect"
+        }
       }
     },
     "setting": {
-      "begin": "^\\s*(setting)\\s+([A-Za-z_]\\w*)\\s*(:)\\s*([a-z_]+)",
+      "begin": "^\\s*(setting)\\s+([A-Za-z_][\\w-]*)\\s*(:)\\s*([a-z_]+)",
       "beginCaptures": {
-        "1": { "name": "keyword.control.setting.sect" },
-        "2": { "name": "variable.other.field.sect" },
-        "3": { "name": "punctuation.separator.sect" },
-        "4": { "name": "support.type.setting.sect" }
+        "1": {
+          "name": "keyword.control.setting.sect"
+        },
+        "2": {
+          "name": "variable.other.field.sect"
+        },
+        "3": {
+          "name": "punctuation.separator.sect"
+        },
+        "4": {
+          "name": "support.type.setting.sect"
+        }
       },
       "end": "$",
       "patterns": [
-        { "match": "\\b(default|min|max|step|unit|info|placeholder|options|label)\\b", "name": "entity.other.attribute-name.sect" },
-        { "include": "#string" },
-        { "match": "\\b(true|false)\\b", "name": "constant.language.boolean.sect" },
-        { "match": "-?\\b\\d+(\\.\\d+)?\\b", "name": "constant.numeric.sect" }
+        {
+          "include": "#string"
+        },
+        {
+          "match": "\\b(default|label|info|placeholder|min|max|step|unit|options|visible_if|accept|limit|alpha|icon|metaobject_type)(?=\\s*=)",
+          "name": "entity.other.attribute-name.sect"
+        },
+        {
+          "match": "\\b(true|false)\\b",
+          "name": "constant.language.boolean.sect"
+        },
+        {
+          "match": "-?\\b\\d+(\\.\\d+)?\\b",
+          "name": "constant.numeric.sect"
+        }
       ]
     },
     "directive": {
-      "match": "^\\s*(tag|class|max_blocks|limit|preset|id)\\s*(:)",
+      "match": "^\\s*(tag|class|max_blocks|limit|preset|presets|enabled_on|disabled_on|locales|default)\\s*(:)",
       "captures": {
-        "1": { "name": "entity.other.attribute-name.directive.sect" },
-        "2": { "name": "punctuation.separator.sect" }
+        "1": {
+          "name": "entity.other.attribute-name.directive.sect"
+        },
+        "2": {
+          "name": "punctuation.separator.sect"
+        }
       }
     },
     "markupKeyword": {
       "match": "^\\s*(markup)\\s*$",
-      "captures": { "1": { "name": "keyword.control.markup.sect" } }
+      "captures": {
+        "1": {
+          "name": "keyword.control.markup.sect"
+        }
+      }
     },
     "markup": {
-      "begin": "^\\s*(markup\\s+)?(```)\\s*$",
+      "begin": "^\\s*(markup\\s+)?(`{3,})(?:liquid|html)?\\s*$",
       "beginCaptures": {
-        "1": { "name": "keyword.control.markup.sect" },
-        "2": { "name": "punctuation.definition.fence.sect" }
+        "1": {
+          "name": "keyword.control.markup.sect"
+        },
+        "2": {
+          "name": "punctuation.definition.fence.sect"
+        }
       },
-      "end": "^\\s*(```)\\s*$",
-      "endCaptures": { "1": { "name": "punctuation.definition.fence.sect" } },
-      "name": "meta.embedded.block.html",
+      "end": "^\\s*(\\2)\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.fence.sect"
+        }
+      },
+      "name": "meta.embedded.block.html.sect",
       "patterns": [
-        { "include": "#ref" },
-        { "include": "#liquid" },
-        { "include": "text.html.basic" }
+        {
+          "include": "text.html.basic"
+        }
       ]
     },
     "ref": {
-      "match": "@@?[A-Za-z_]\\w*",
+      "match": "@@?[A-Za-z_][\\w-]*",
       "name": "variable.parameter.ref.sect"
     },
-    "liquid": {
-      "match": "\\{\\{|\\}\\}|\\{%-?|-?%\\}",
-      "name": "punctuation.definition.liquid.sect"
-    },
     "string": {
-      "match": "\"[^\"]*\"",
+      "match": "\"(?:[^\"\\\\]|\\\\.)*\"",
       "name": "string.quoted.double.sect"
+    },
+    "liquid": {
+      "begin": "\\{[{%]-?",
+      "end": "-?[}%]\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.liquid.sect"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.liquid.sect"
+        }
+      },
+      "name": "meta.tag.liquid",
+      "patterns": [
+        {
+          "match": "'[^']*'",
+          "name": "string.quoted.single.sect"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#ref"
+        },
+        {
+          "match": "(?<![.\\w@])(if|elsif|else|endif|unless|endunless|case|when|endcase|for|endfor|break|continue|assign|capture|endcapture|render|content_for|liquid|echo|paginate|endpaginate|form|endform|comment|endcomment|raw|endraw|style|endstyle)\\b(?!\\s*:)",
+          "name": "keyword.control.liquid"
+        },
+        {
+          "match": "\\b(and|or|contains|in|with|as)\\b",
+          "name": "keyword.operator.word.liquid"
+        },
+        {
+          "match": "(\\|)\\s*(\\w+)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.pipe.liquid"
+            },
+            "2": {
+              "name": "support.function.filter.liquid"
+            }
+          }
+        },
+        {
+          "match": "\\b(true|false|nil|blank|empty)\\b",
+          "name": "constant.language.liquid"
+        },
+        {
+          "match": "\\b\\d+(\\.\\d+)?\\b",
+          "name": "constant.numeric.liquid"
+        }
+      ]
+    }
+  },
+  "injections": {
+    "L:meta.embedded.block.html.sect": {
+      "patterns": [
+        {
+          "include": "#liquid"
+        }
+      ]
     }
   }
 }

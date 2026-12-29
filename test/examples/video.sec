@@ -1,0 +1,5 @@
+section "Film"
+setting film : video_url accept=[youtube,vimeo] "Video link"
+markup ```
+{{ @film.id }}
+```

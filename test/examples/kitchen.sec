@@ -1,0 +1,44 @@
+# Two block types, sidebar text, and most attributes.
+// This is a comment too.
+section "Feature List"
+tag: section
+class: feature-list
+max_blocks: 6
+preset: feature, feature quote
+
+header "Content"
+paragraph "Add up to six items."
+setting heading : text default="Why shop with us" info="Shown above the list" "Heading"
+setting intro : richtext default="<p>Three good reasons.</p>"
+
+setting look : header "Look"
+setting columns : range min=1 max=4 step=1 default=3 "Columns"
+setting width : select options=[page-width:Page width,full-width:Full width] default=page-width "Width"
+setting accent : color default=#1c3aa8 "Accent colour"
+setting show_line : checkbox default=true "Show divider"
+
+block feature "Feature"
+setting title : text default="Fast delivery" "Title"
+setting icon : image_picker
+
+block quote
+setting text : textarea default="Great shop." "Quote"
+
+markup ```
+<div class="feature-list {{ @width }}" style="--cols: {{ @columns }}; --accent: {{ @accent }}">
+  <h2>{{ @heading }}</h2>
+  {{ @intro }}
+  {% if @show_line %}<hr>{% endif %}
+  {% for block in blocks %}
+    {% case block.type %}
+      {% when 'feature' %}
+        <div {{ block.shopify_attributes }}>
+          {% if @@icon %}{{ @@icon | image_url: width: 200 | image_tag }}{% endif %}
+          <h3>{{ @@title }}</h3>
+        </div>
+      {% when 'quote' %}
+        <blockquote {{ block.shopify_attributes }}>{{ @@text }}</blockquote>
+    {% endcase %}
+  {% endfor %}
+</div>
+```

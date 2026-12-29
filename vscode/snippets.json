@@ -1,0 +1,44 @@
+{
+  "Text field": {
+    "prefix": "field",
+    "body": "setting ${1:heading} : text default=\"${2:Hello}\" \"${3:Title}\""
+  },
+  "New section": {
+    "prefix": "sect",
+    "body": [
+      "section \"Delivery bar\"",
+      "class: promo",
+      "",
+      "header \"Message\"",
+      "setting show : checkbox default=true \"Show message\"",
+      "setting heading : text default=\"Free delivery\" visible_if=\"{{ @show }}\" \"Message\"",
+      "setting link : url \"Destination\"",
+      "",
+      "markup \\`\\`\\`liquid",
+      "{% if @show %}",
+      "  {% if @link != blank %}",
+      "    <a class=\"promo\" href=\"{{ @link | escape }}\">{{ @heading | escape }}</a>",
+      "  {% else %}",
+      "    <span class=\"promo\">{{ @heading | escape }}</span>",
+      "  {% endif %}",
+      "{% endif %}",
+      "\\`\\`\\`",
+      "",
+      "stylesheet \\`\\`\\`css",
+      ".promo { display: block; text-align: center; }",
+      "@media (min-width: 750px) {",
+      "  .promo { padding: 1rem; }",
+      "}",
+      "\\`\\`\\`",
+      ""
+    ]
+  },
+  "Block loop": {
+    "prefix": "bloop",
+    "body": [
+      "{% for block in blocks %}",
+      "  <div {{ block.shopify_attributes }}>{{ @@${1:label} | escape }}</div>",
+      "{% endfor %}"
+    ]
+  }
+}

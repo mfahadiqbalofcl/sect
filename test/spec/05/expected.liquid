@@ -1,0 +1,36 @@
+{%- for slide in section.blocks limit: 2 -%}
+  <p {{ slide.shopify_attributes }}>{{ slide.settings.title | escape }}</p>
+{%- endfor -%}
+
+{% schema %}
+{
+  "name": "Slides",
+  "settings": [],
+  "limit": 1,
+  "max_blocks": 4,
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slides"
+    }
+  ]
+}
+{% endschema %}

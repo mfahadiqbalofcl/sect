@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sect Studio: write Shopify sections in your browser</title>
+<meta name="description" content="Write a Shopify section in one short file and get the Liquid and its schema as you type. Free, runs in your browser, no account.">
+<link rel="canonical" href="https://mfahadiqbalofcl.github.io/sect/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mfahadiqbalofcl.github.io/sect/">
+<meta property="og:title" content="Sect Studio">
+<meta property="og:description" content="Write a Shopify section in one short file and get the Liquid and its schema as you type.">
+<meta property="og:image" content="https://mfahadiqbalofcl.github.io/sect/studio.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b101b">
+<link rel="icon" href="data:image/svg+xml;base64,MARK64">
+<style>STYLEHERE</style></head><body>
+<noscript>Sect Studio compiles in your browser and needs JavaScript. The command line and docs are at https://github.com/mfahadiqbalofcl/sect</noscript>
+<header><h1 class="logo"><img alt="" src="data:image/svg+xml;base64,MARK64">Sect <span>Studio</span></h1>
+<span id="saved" role="status">Drafts stay in this browser</span>
+<div class="actions"><button id="import">↑ Import</button><input hidden type="file" id="file" accept=".sect,.sec,.liquid"><button hidden id="sync">Server</button><button id="export" class="primary">Export Liquid ↓</button></div></header>
+<main>
+<aside><div class="row"><h3>Sections</h3><button aria-label="New section" title="New section" id="new">＋</button></div><div id="files"></div>
+<h3>Outline</h3><div id="outline"></div>
+<div class="bottom"><button id="source">↓ Download source</button><button id="help">? &nbsp; Quick guide</button><small id="version"></small></div></aside>
+<div class="compact"><select aria-label="Open section" id="switch"></select><button id="add">＋ New</button><button id="saveSmall">↓ Source</button><button id="hint">?</button></div>
+<section id="sourcePane"><div class="bar"><b id="name"></b><span class="spacer"></span><button id="rename">Rename</button><button id="delete">Delete</button><button id="format" title="Tidy the declarations">Format</button></div><div id="editor"></div></section>
+<section id="result"><div class="bar"><nav><button class="on" id="liquid">Liquid</button><button id="schema">Schema</button><button id="fields">Fields</button></nav><button id="copy">Copy</button></div><div id="generated"></div><div hidden id="controls"></div></section>
+</main>
+<div id="issues" hidden></div>
+<footer><button id="status" aria-live="polite">Starting compiler…</button><span id="metrics"></span><span class="spacer"></span><span id="cursor"></span><span id="mode">Runs in your browser</span></footer>
+<dialog id="modal"><form method="dialog"><button aria-label="Close" id="close">×</button></form><h2 id="title"></h2><div id="content"></div></dialog>
+<script>SCRIPTAPP</script></body></html>

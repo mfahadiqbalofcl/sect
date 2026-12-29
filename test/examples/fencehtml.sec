@@ -1,0 +1,7 @@
+section "Lost"
+markup
+```html
+<h1>All of this is thrown away</h1>
+```
+setting heading : text "Heading"
+```

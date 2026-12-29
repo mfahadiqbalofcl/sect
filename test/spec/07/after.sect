@@ -1,0 +1,8 @@
+section "Offer"
+header "Content" info="Shown above the page."
+setting heading : text info="Keep it short." "Announcement"
+preset {"name":"Delivery","category":"Promotions","settings":{"heading":"Free shipping"}}
+preset {"name":"Weekend","category":"Promotions","settings":{"heading":"Weekend sale"}}
+markup ```
+<h2>{{ @heading | escape }}</h2>
+```

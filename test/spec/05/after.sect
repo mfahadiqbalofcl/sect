@@ -1,0 +1,12 @@
+section "Slides"
+limit: 1
+max_blocks: 4
+enabled_on: {"templates":["product"]}
+block slide "Slide" limit=3
+  setting title : text "Title"
+endblock
+markup ```
+{%- for slide in blocks limit: 2 -%}
+  <p {{ slide.shopify_attributes }}>{{ @@title | escape }}</p>
+{%- endfor -%}
+```

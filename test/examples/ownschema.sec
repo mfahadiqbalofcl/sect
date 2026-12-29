@@ -1,0 +1,8 @@
+section "Mine"
+setting heading : text "Heading"
+markup ```
+<h2>{{ @heading }}</h2>
+{% schema %}
+{ "name": "Mine", "limit": 1 }
+{% endschema %}
+```

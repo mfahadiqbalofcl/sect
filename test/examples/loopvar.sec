@@ -1,0 +1,8 @@
+section "Slides"
+block slide
+setting title : text "Title"
+markup ```
+{% for slide in section.blocks %}
+  <p {{ slide.shopify_attributes }}>{{ @@title }}</p>
+{% endfor %}
+```

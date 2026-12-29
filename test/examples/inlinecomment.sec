@@ -1,0 +1,7 @@
+section "Logos"
+class: logos # the wrapper
+max_blocks: 3 # three is enough
+block logo
+markup ```
+{% for block in blocks %}<i {{ block.shopify_attributes }}></i>{% endfor %}
+```

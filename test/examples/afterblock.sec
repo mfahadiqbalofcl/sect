@@ -1,0 +1,8 @@
+section "Order"
+block item
+setting label : text "Label"
+header "Section options"
+setting heading : text "Heading"
+markup ```
+{{ @heading }}{% for block in blocks %}<i {{ block.shopify_attributes }}>{{ @@label }}</i>{% endfor %}
+```

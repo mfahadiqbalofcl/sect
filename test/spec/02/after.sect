@@ -1,0 +1,6 @@
+section "Film"
+setting show : checkbox default=true "Show"
+setting film : video_url accept=[youtube,vimeo] visible_if="{{ @show }}" "Film"
+markup ```
+{% if @show and @film != blank %}{{ @film.id | escape }}{% endif %}
+```

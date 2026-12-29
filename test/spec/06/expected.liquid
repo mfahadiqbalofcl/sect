@@ -1,0 +1,28 @@
+<h2>{{ section.settings.heading | escape }}</h2>
+{% content_for 'blocks' %}
+
+{% schema %}
+{
+  "name": "Panel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Panel"
+    }
+  ]
+}
+{% endschema %}

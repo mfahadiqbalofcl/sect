@@ -1,0 +1,29 @@
+section "Offer"
+class: offer
+
+header "Content" info="Shown on a colored panel."
+setting heading : text default="Weekend sale" "Heading"
+setting text : richtext default="<p>20% off everything until Sunday.</p>" "Text"
+setting button : text default="Shop now" "Button label"
+setting link : url "Button link"
+
+header "Style"
+setting background : color default="#0b3d2e" "Background"
+setting color : color default="#ffffff" "Text color"
+
+preset {"name":"Offer","category":"Promotions"}
+
+markup ```liquid
+<div class="offer__panel" style="background: {{ @background }}; color: {{ @color }}">
+  <h2>{{ @heading | escape }}</h2>
+  {{ @text }}
+  {% if @link != blank %}
+    <a href="{{ @link }}">{{ @button | escape }}</a>
+  {% endif %}
+</div>
+```
+
+stylesheet ```css
+.offer__panel { padding: 3rem 1.5rem; text-align: center; }
+.offer__panel a { color: inherit; font-weight: 700; }
+```

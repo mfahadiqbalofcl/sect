@@ -1,0 +1,134 @@
+<div class="hero-banner hero-banner--{{ section.settings.align }}"
+     style="min-height: {{ section.settings.height }}px">
+  {% if section.settings.bg %}
+    {{ section.settings.bg | image_url: width: 2200 | image_tag: class: 'hero-banner__bg', loading: 'lazy', alt: section.settings.heading }}
+  {% endif %}
+  <div class="hero-banner__overlay" style="opacity: {{ section.settings.overlay | divided_by: 100.0 }}"></div>
+
+  <div class="hero-banner__inner">
+    <h1 class="hero-banner__title">{{ section.settings.heading }}</h1>
+    <div class="hero-banner__text">{{ section.settings.subheading }}</div>
+
+    {% if section.blocks.size > 0 %}
+      <div class="hero-banner__actions">
+        {% for block in section.blocks %}
+          <a class="btn btn--{{ block.settings.style }}" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+            {{ block.settings.label }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "hero-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to the shop"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Section height",
+      "min": 200,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 520
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cta",
+      "name": "Call to action",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Button style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary"
+            },
+            {
+              "value": "secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "cta"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

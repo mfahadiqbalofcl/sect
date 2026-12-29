@@ -1,0 +1,10 @@
+section "Contact"
+setting heading : text "Heading"
+markup ```
+<style>
+  {{ '@' }}media (min-width: 750px) { h2 { font-size: 40px; } }
+</style>
+<h2>{{ @heading }}</h2>
+<a href="mailto:help&#64;example.com">Email us</a>
+<button x-on:click="open = true">Open</button>
+```

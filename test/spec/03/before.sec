@@ -1,0 +1,5 @@
+section "Hero Banner"
+setting heading : text "Heading"
+markup ```
+<h2>{{ @heading | escape }}</h2>
+```

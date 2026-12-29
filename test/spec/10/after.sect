@@ -1,0 +1,5 @@
+section "Title"
+use "./_heading.fields" as hero
+markup ```
+<h2>{{ @hero.heading | escape }}</h2>
+```

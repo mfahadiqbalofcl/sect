@@ -1,0 +1,7 @@
+section "Logos"
+block logo "Logo"
+limit: 1
+setting image : image_picker "Image"
+markup ```
+{% for block in blocks %}<i {{ block.shopify_attributes }}>{{ @@image }}</i>{% endfor %}
+```

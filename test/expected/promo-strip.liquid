@@ -1,0 +1,28 @@
+<div class="promo-strip">
+  <a href="{{ section.settings.link }}">{{ section.settings.heading }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "Promo Strip",
+  "class": "promo-strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Free delivery this week"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Where it links to"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Strip"
+    }
+  ]
+}
+{% endschema %}

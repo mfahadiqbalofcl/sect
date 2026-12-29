@@ -1,0 +1,5 @@
+section "Apps"
+block @app
+markup ```
+{% for block in blocks %}{% render block %}{% endfor %}
+```

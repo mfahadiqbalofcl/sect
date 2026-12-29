@@ -1,0 +1,13 @@
+section "Mix"
+block image
+setting picture : image_picker "Picture"
+block words
+setting text : text "Text"
+markup ```
+{% for block in blocks %}
+  {% case block.type %}
+    {% when 'image' %}<p {{ block.shopify_attributes }}>{{ @@text }}</p>
+    {% when 'words' %}<p {{ block.shopify_attributes }}>{{ @@picture }}</p>
+  {% endcase %}
+{% endfor %}
+```

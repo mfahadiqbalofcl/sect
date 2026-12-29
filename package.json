@@ -1,16 +1,68 @@
 {
-  "name": "sect",
-  "version": "0.1.0",
-  "description": "Write a Shopify section once — get the Liquid and the {% schema %} in sync. A tiny zero-dependency DSL that transpiles to ready-to-drop section files.",
-  "bin": { "sect": "sect.js" },
-  "main": "sect.js",
-  "scripts": {
-    "test": "node test/run.js",
-    "example": "node sect.js build examples/hero.sec --stdout",
-    "sync:ext": "cp sect.js vscode/sect.js"
-  },
-  "keywords": ["shopify", "liquid", "theme", "section", "dsl", "transpiler", "schema"],
+  "name": "sect-shopify",
+  "version": "1.0.0",
+  "description": "Write a Shopify section in one short file and build the Liquid and its schema together.",
+  "author": "M Fahad Iqbal",
   "license": "MIT",
-  "engines": { "node": ">=18" },
-  "files": ["sect.js", "README.md"]
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "lib/core.js",
+  "bin": {
+    "sect": "bin/sect.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "web/dist",
+    "examples",
+    "docs/Browser-Notices.md",
+    "docs/Shopify-Notice.md",
+    "CHANGELOG.md",
+    "sect.js"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js && node test/acceptance.cjs bin/sect.js",
+    "test:vscode": "node test/run-vscode.cjs",
+    "test:studio": "node test/studio.cjs",
+    "test:release": "node test/release.cjs",
+    "studio": "node bin/sect.js studio",
+    "build": "node tools/bundle.js && node tools/extension.js",
+    "format": "prettier --write \"{bin,lib,test,tools,vscode,web}/*.{js,cjs,json,css}\"",
+    "lint": "prettier --check \"{bin,lib,test,tools,vscode,web}/*.{js,cjs,json,css}\"",
+    "package": "npm run build && node tools/release.js"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.5",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.25.12",
+    "playwright-core": "1.66.1",
+    "prettier": "^3.10.3",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1"
+  },
+  "homepage": "https://github.com/mfahadiqbalofcl/sect#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfahadiqbalofcl/sect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mfahadiqbalofcl/sect/issues"
+  },
+  "keywords": [
+    "shopify",
+    "liquid",
+    "shopify-theme",
+    "section",
+    "schema",
+    "compiler",
+    "cli"
+  ]
 }

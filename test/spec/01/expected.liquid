@@ -1,0 +1,21 @@
+<h2>{{ section.settings.heading | escape }}</h2>
+<style>@media (min-width: 750px) { h2 { color: red } }</style>
+<a href="mailto:hi@example.com">Email</a>
+
+{% schema %}
+{
+  "name": "Contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+section "Loop"
+block item
+setting label : text "Label"
+markup ```
+{% for block in blocks %}<i>{{ @@label }}{{ @@missing }}</i>{% endfor %}
+```

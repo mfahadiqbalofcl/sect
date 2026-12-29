@@ -1,0 +1,5 @@
+section "Tiny"
+setting heading : text "Heading"
+markup ```liquid
+<h2>{{ @heading | escape }}</h2>
+```

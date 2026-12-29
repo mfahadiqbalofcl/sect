@@ -1,0 +1,8 @@
+section "Panel"
+setting heading : text "Heading"
+block @theme
+block @app
+markup ```
+<h2>{{ @heading | escape }}</h2>
+{% content_for 'blocks' %}
+```

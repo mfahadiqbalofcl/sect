@@ -1,0 +1,172 @@
+{
+  "source": "@shopify/theme-check-docs-updater",
+  "version": "4.2.0",
+  "revision": "40f966fc7793462726d9f8573c8d522f8ab44c54",
+  "settings": {
+    "article": {
+      "attributes": ["default", "label", "info"],
+      "required": []
+    },
+    "article_list": {
+      "attributes": ["limit", "label", "info"],
+      "required": []
+    },
+    "blog": {
+      "attributes": ["default", "label", "info"],
+      "required": []
+    },
+    "checkbox": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "collection": {
+      "attributes": ["default", "label", "info"],
+      "required": []
+    },
+    "collection_list": {
+      "attributes": ["limit", "label", "info"],
+      "required": []
+    },
+    "color": {
+      "attributes": [
+        "default",
+        "label",
+        "info",
+        "visible_if",
+        "alpha",
+        "placeholder"
+      ],
+      "required": []
+    },
+    "color_background": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "color_scheme": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "font_picker": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": ["default"]
+    },
+    "header": {
+      "attributes": ["info", "visible_if"],
+      "required": []
+    },
+    "html": {
+      "attributes": ["default", "placeholder", "label", "info", "visible_if"],
+      "required": []
+    },
+    "image_picker": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "inline_richtext": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "link_list": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "liquid": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "metaobject": {
+      "attributes": ["metaobject_type", "default", "label", "info"],
+      "required": ["metaobject_type"]
+    },
+    "metaobject_list": {
+      "attributes": ["metaobject_type", "limit", "label", "info"],
+      "required": ["metaobject_type"]
+    },
+    "number": {
+      "attributes": [
+        "placeholder",
+        "default",
+        "min",
+        "max",
+        "icon",
+        "options",
+        "label",
+        "info",
+        "visible_if"
+      ],
+      "required": []
+    },
+    "page": {
+      "attributes": ["default", "label", "info"],
+      "required": []
+    },
+    "paragraph": {
+      "attributes": ["visible_if"],
+      "required": []
+    },
+    "product": {
+      "attributes": ["default", "label", "info"],
+      "required": []
+    },
+    "product_list": {
+      "attributes": ["limit", "label", "info"],
+      "required": []
+    },
+    "radio": {
+      "attributes": ["default", "options", "label", "info", "visible_if"],
+      "required": ["options"]
+    },
+    "range": {
+      "attributes": [
+        "default",
+        "min",
+        "max",
+        "step",
+        "unit",
+        "label",
+        "info",
+        "visible_if"
+      ],
+      "required": ["default", "min", "max"]
+    },
+    "richtext": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "select": {
+      "attributes": ["default", "options", "label", "info", "visible_if"],
+      "required": ["options"]
+    },
+    "text": {
+      "attributes": ["default", "placeholder", "label", "info", "visible_if"],
+      "required": []
+    },
+    "text_alignment": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "textarea": {
+      "attributes": ["default", "placeholder", "label", "info", "visible_if"],
+      "required": []
+    },
+    "url": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "video": {
+      "attributes": ["default", "label", "info", "visible_if"],
+      "required": []
+    },
+    "video_url": {
+      "attributes": [
+        "placeholder",
+        "accept",
+        "default",
+        "label",
+        "info",
+        "visible_if"
+      ],
+      "required": ["accept"]
+    }
+  }
+}

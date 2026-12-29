@@ -1,0 +1,8 @@
+section "Styled"
+setting heading : text "Heading"
+markup ```
+<h2 class="styled">{{ @heading }}</h2>
+{% stylesheet %}
+  @media (max-width: 600px) { .styled { display: none; } }
+{% endstylesheet %}
+```

@@ -1,0 +1,8 @@
+section "Twice"
+setting heading : text "First"
+setting heading : textarea "Second"
+block a
+block a
+markup ```
+{{ @heading }}{% for block in blocks %}<i {{ block.shopify_attributes }}></i>{% endfor %}
+```

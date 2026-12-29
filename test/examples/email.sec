@@ -1,0 +1,8 @@
+section "Contact"
+setting heading : text "Heading"
+markup ```
+<h2>{{ @heading }}</h2>
+<a href="mailto:help@example.com">Email us</a>
+<button @click="open = true">Open</button>
+<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "Store" }</script>
+```

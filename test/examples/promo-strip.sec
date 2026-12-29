@@ -1,0 +1,11 @@
+section "Promo Strip"
+class: promo-strip
+
+setting heading : text default="Free delivery this week" "Heading"
+setting link    : url                                    "Where it links to"
+
+markup ```
+<div class="promo-strip">
+  <a href="{{ @link }}">{{ @heading }}</a>
+</div>
+```

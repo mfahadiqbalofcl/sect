@@ -1,0 +1,32 @@
+section "Slides"
+class: slides
+max_blocks: 6
+
+setting heading : text default="New this week" "Heading"
+
+block slide "Slide"
+  setting image : image_picker "Image"
+  setting title : text default="Slide title" "Title"
+endblock
+
+preset {"name":"Slides","blocks":[{"type":"slide"},{"type":"slide"}]}
+
+markup ```liquid
+<h2>{{ @heading | escape }}</h2>
+<div class="slides__track">
+  {% for slide in blocks %}
+    <div class="slides__item" {{ slide.shopify_attributes }}>
+      {% if @@image %}
+        {{ @@image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+      {% endif %}
+      <h3>{{ @@title | escape }}</h3>
+    </div>
+  {% endfor %}
+</div>
+```
+
+stylesheet ```css
+.slides__track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.slides__item { flex: 0 0 80%; scroll-snap-align: start; }
+.slides__item img { width: 100%; height: auto; }
+```

@@ -1,0 +1,5 @@
+section "Space"
+setting gap : range min=0 max=40 "Gap"
+markup ```
+{{ @gap }}
+```

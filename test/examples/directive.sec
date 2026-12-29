@@ -1,0 +1,7 @@
+section "Hero"
+clas: hero
+enabled_on: templates=[index]
+setting: heading
+markup ```
+<h1>Hero</h1>
+```

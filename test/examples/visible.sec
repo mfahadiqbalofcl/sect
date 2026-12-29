@@ -1,0 +1,6 @@
+section "Offer"
+setting show_badge : checkbox default=true "Show badge"
+setting badge : text visible_if="{{ section.settings.show_badge }}" colour=red "Badge text"
+markup ```
+{% if @show_badge %}<b>{{ @badge }}</b>{% endif %}
+```

@@ -1,0 +1,29 @@
+{% for block in section.blocks %}
+  <p {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</p>
+{% endfor %}
+
+{% schema %}
+{
+  "name": "Slides",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Slides"
+    }
+  ]
+}
+{% endschema %}

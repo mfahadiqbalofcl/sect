@@ -1,0 +1,11 @@
+section "Sigils"
+setting title : text
+setting title_size : number default=20
+block item
+setting label : text
+markup ```
+<h2 style="font-size: {{ @title_size }}px">{{ @title }}</h2>
+{% for block in blocks %}
+  <p {{ block.shopify_attributes }}>{{ @@label }}</p>
+{% endfor %}
+```

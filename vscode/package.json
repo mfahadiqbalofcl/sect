@@ -1,41 +1,161 @@
 {
-  "name": "sect-vscode",
-  "displayName": "Sect — Shopify sections",
-  "description": "Syntax highlighting and compile-on-save for Sect (.sec). Write a Shopify section once, get the Liquid and its {% schema %} in sync.",
-  "version": "0.1.0",
+  "name": "sect",
+  "displayName": "Sect for Shopify",
+  "description": "Write a Shopify section in one short file. Sect builds the Liquid and the schema on save, with live preview, diagnostics, completion and rename.",
+  "version": "1.0.0",
   "publisher": "mfahadiqbal",
+  "author": {
+    "name": "M Fahad Iqbal",
+    "url": "https://www.mfahadiqbal.com"
+  },
   "license": "MIT",
   "icon": "icon.png",
-  "galleryBanner": { "color": "#1C3AA8", "theme": "dark" },
-  "repository": { "type": "git", "url": "https://github.com/mfahadiqbalofcl/sect.git" },
-  "bugs": { "url": "https://github.com/mfahadiqbalofcl/sect/issues" },
+  "galleryBanner": {
+    "color": "#0B101B",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mfahadiqbalofcl/sect.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/mfahadiqbalofcl/sect/issues"
+  },
   "homepage": "https://github.com/mfahadiqbalofcl/sect#readme",
-  "engines": { "vscode": "^1.75.0" },
-  "categories": ["Programming Languages", "Snippets"],
-  "keywords": ["shopify", "liquid", "theme", "section", "sect"],
-  "main": "./extension.js",
+  "keywords": [
+    "shopify",
+    "liquid",
+    "shopify theme",
+    "section",
+    "schema",
+    "theme development",
+    "sect"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets",
+    "Formatters"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:sect"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Sect writes Liquid files into the workspace, so it only runs in folders you trust."
+    },
+    "virtualWorkspaces": false
+  },
   "contributes": {
     "languages": [
-      { "id": "sect", "aliases": ["Sect"], "extensions": [".sec"], "configuration": "./language-configuration.json" }
+      {
+        "id": "sect",
+        "aliases": [
+          "Sect"
+        ],
+        "extensions": [
+          ".sec",
+          ".sect"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./file-icon.svg",
+          "dark": "./file-icon.svg"
+        }
+      }
     ],
     "grammars": [
-      { "language": "sect", "scopeName": "source.sect", "path": "./syntaxes/sect.tmLanguage.json" }
+      {
+        "language": "sect",
+        "scopeName": "source.sect",
+        "path": "./syntaxes/sect.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "sect",
+        "path": "./snippets.json"
+      }
     ],
     "commands": [
-      { "command": "sect.build", "title": "Sect: Build section to Liquid" }
+      {
+        "command": "sect.build",
+        "category": "Sect",
+        "title": "Build Active Section"
+      },
+      {
+        "command": "sect.preview",
+        "category": "Sect",
+        "title": "Open Liquid Preview to the Side",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "sect.schema",
+        "category": "Sect",
+        "title": "Open Schema Preview to the Side"
+      },
+      {
+        "command": "sect.origin",
+        "category": "Sect",
+        "title": "Go to Source from Liquid Preview"
+      }
     ],
     "configuration": {
       "title": "Sect",
       "properties": {
         "sect.buildOnSave": {
-          "type": "boolean", "default": true,
-          "description": "Compile the .sec file to section Liquid every time it is saved."
+          "type": "boolean",
+          "default": true,
+          "description": "Write the Liquid file every time a section is saved. Turn this off when the sect dev or sect watch command is running.",
+          "scope": "resource"
         },
         "sect.outDir": {
-          "type": "string", "default": "sections",
-          "description": "Folder (relative to the workspace root) to write the compiled .liquid into. Leave empty to write next to the .sec file."
+          "type": "string",
+          "default": "sections",
+          "description": "Folder for the generated Liquid, relative to the workspace. Used only when the project has no sect.config.json.",
+          "scope": "resource"
         }
       }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "sect.build",
+          "when": "editorLangId == sect"
+        },
+        {
+          "command": "sect.preview",
+          "when": "editorLangId == sect"
+        },
+        {
+          "command": "sect.schema",
+          "when": "editorLangId == sect"
+        },
+        {
+          "command": "sect.origin",
+          "when": "resourceScheme == sect-preview"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "sect.preview",
+          "when": "editorLangId == sect",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "sect.origin",
+          "when": "resourceScheme == sect-preview",
+          "group": "navigation"
+        }
+      ]
     }
   }
 }

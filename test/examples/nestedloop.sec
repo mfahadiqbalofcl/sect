@@ -1,0 +1,11 @@
+section "Grid"
+setting products : product_list "Products"
+block badge
+setting label : text "Label"
+markup ```
+{% for product in @products %}
+  {% for block in blocks %}
+    <i {{ block.shopify_attributes }}>{{ product.title }} {{ @@label }}</i>
+  {% endfor %}
+{% endfor %}
+```

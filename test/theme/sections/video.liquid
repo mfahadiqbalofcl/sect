@@ -1,0 +1,30 @@
+{% if section.settings.show and section.settings.film != blank %}{{ section.settings.film.id | escape }}{% endif %}
+
+{% schema %}
+{
+  "name": "Film",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show",
+      "label": "Show",
+      "default": true
+    },
+    {
+      "type": "video_url",
+      "id": "film",
+      "label": "Film",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ],
+      "visible_if": "{{ section.settings.show }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Film"
+    }
+  ]
+}
+{% endschema %}

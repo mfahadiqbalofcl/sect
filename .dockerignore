@@ -1,0 +1,6 @@
+.git
+.sect
+node_modules
+.env*
+test
+vscode

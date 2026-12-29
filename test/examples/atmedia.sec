@@ -1,0 +1,10 @@
+section "Banner"
+setting heading : text "Heading"
+markup ```
+<style>
+  .banner { padding: 40px; }
+  @media (min-width: 750px) { .banner { padding: 80px; } }
+  @keyframes fade { to { opacity: 1; } }
+</style>
+<h2 class="banner">{{ @heading }}</h2>
+```

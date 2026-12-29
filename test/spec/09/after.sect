@@ -1,0 +1,5 @@
+section "Caption"
+setting heading : text "Heading"
+markup ```
+<p>{{ @heading | escape }}</p>
+```

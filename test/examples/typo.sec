@@ -1,0 +1,5 @@
+section "Typo"
+setting heading : text "Heading"
+markup ```
+<h1>{{ @headng }}</h1>
+```
