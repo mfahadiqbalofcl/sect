@@ -26,4 +26,4 @@ When you report a bug, include the smallest `.sect` file that shows it and the o
 
 1. Change the version in `package.json`, `vscode/package.json` and `lib/core.js`, and add it to `CHANGELOG.md`. A test checks that the three versions match.
 2. Push a tag such as `v1.0.1`. The release workflow runs the tests, builds the files and creates the GitHub release.
-3. The same workflow publishes to the VS Code Marketplace through Trusted Publishing once the repository variable `MARKETPLACE_PUBLISH` is `true`.
+3. The same workflow then publishes the extension to the VS Code Marketplace through Trusted Publishing. A published version cannot be replaced, so a fix needs a new version number. To pause publishing, set the repository variable `MARKETPLACE_PUBLISH` to `false`.

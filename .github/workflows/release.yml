@@ -48,4 +48,4 @@ jobs:
       - run: gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --pattern "*.vsix"
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: npx vsce publish --oidc --packagePath sect-vscode-*.vsix
+      - run: npx vsce publish --oidc --skip-duplicate --packagePath sect-vscode-*.vsix
