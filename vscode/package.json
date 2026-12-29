@@ -68,6 +68,12 @@
           "light": "./file-icon.svg",
           "dark": "./file-icon.svg"
         }
+      },
+      {
+        "id": "sect-preview",
+        "aliases": [
+          "Liquid (Sect preview)"
+        ]
       }
     ],
     "grammars": [
@@ -75,6 +81,16 @@
         "language": "sect",
         "scopeName": "source.sect",
         "path": "./syntaxes/sect.tmLanguage.json"
+      },
+      {
+        "language": "sect-preview",
+        "scopeName": "text.html.sect-preview",
+        "path": "./syntaxes/preview.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.json": "json",
+          "meta.embedded.block.css": "css",
+          "meta.embedded.block.javascript": "javascript"
+        }
       }
     ],
     "snippets": [

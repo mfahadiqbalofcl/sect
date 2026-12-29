@@ -1873,8 +1873,11 @@ function activate(context) {
     if (!is(d)) return;
     const i = d.offsetAt(editor.selection.active), r = get(d);
     let virtual = await w.openTextDocument(track(d, mode));
-    if (mode === "liquid" && virtual.languageId === "plaintext" && !(await v.languages.getLanguages()).includes("liquid"))
-      virtual = await v.languages.setTextDocumentLanguage(virtual, "html");
+    if (mode === "liquid" && virtual.languageId === "plaintext")
+      virtual = await v.languages.setTextDocumentLanguage(
+        virtual,
+        "sect-preview"
+      );
     const e = await win.showTextDocument(virtual, {
       viewColumn: v.ViewColumn.Beside,
       preserveFocus: true,

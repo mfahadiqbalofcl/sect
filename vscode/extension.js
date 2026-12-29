@@ -124,13 +124,12 @@ function activate(context) {
     const i = d.offsetAt(editor.selection.active),
       r = get(d);
     let virtual = await w.openTextDocument(track(d, mode));
-    // VS Code has no Liquid language of its own. HTML colors are the closest.
-    if (
-      mode === "liquid" &&
-      virtual.languageId === "plaintext" &&
-      !(await v.languages.getLanguages()).includes("liquid")
-    )
-      virtual = await v.languages.setTextDocumentLanguage(virtual, "html");
+    // Shopify's extension provides a Liquid language. Without it, use our colors.
+    if (mode === "liquid" && virtual.languageId === "plaintext")
+      virtual = await v.languages.setTextDocumentLanguage(
+        virtual,
+        "sect-preview",
+      );
     const e = await win.showTextDocument(virtual, {
       viewColumn: v.ViewColumn.Beside,
       preserveFocus: true,

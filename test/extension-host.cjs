@@ -30,7 +30,7 @@ exports.run = async () => {
   const shown = v.window.visibleTextEditors.find(
     (a) => a.document.uri.scheme === "sect-preview",
   );
-  await wait(() => shown.document.languageId === "html");
+  await wait(() => shown.document.languageId === "sect-preview");
   let output = path.join(root, "sections", "delivery-bar.liquid");
   if (process.env.SECT_SCREENSHOT) {
     // Linux only: the picture used in the README and the Marketplace.
